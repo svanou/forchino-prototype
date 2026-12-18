@@ -63,6 +63,8 @@ export interface PlateStyle {
   body: string;
   skin: string;
   accent: string;
+  /** Published photograph (forchino.com) shown in place of the plate. */
+  photo?: string;
 }
 
 export interface Artwork {
@@ -240,7 +242,8 @@ export type AnalyticsEventName =
   | "add_payment_info"
   | "payment_failed"
   | "purchase"
-  | "view_certificate";
+  | "view_certificate"
+  | "generate_lead";
 
 export interface AnalyticsEvent {
   id: string;

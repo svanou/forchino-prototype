@@ -50,7 +50,7 @@ export function ArtworkImage({
 }) {
   const { t } = useT();
   const [failed, setFailed] = useState(false);
-  const src = officialImage ?? PHOTO_BY_PLATE.get(plate);
+  const src = officialImage ?? PHOTO_BY_PLATE.get(plate) ?? plate.photo;
   const useOfficial = MODE === "official" && !!src && !failed;
   return (
     <div className={`relative overflow-hidden bg-line ${className}`} style={{ aspectRatio: ratio }}>

@@ -1,12 +1,12 @@
 "use client";
 
+import { photos } from "@/lib/data/photos";
 import Link from "next/link";
 import { artworks } from "@/lib/data/artworks";
 import { series, seriesBySlug } from "@/lib/data/series";
 import { useT } from "@/lib/i18n";
 import { ArtworkCard } from "@/components/art/ArtworkCard";
 import { ArtworkImage } from "@/components/art/ArtworkImage";
-import { ArtworkPlate } from "@/components/art/ArtworkPlate";
 import { Sourced } from "@/components/ui/SourceMark";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -35,7 +35,7 @@ export function SeriesView({ slug }: { slug: string }) {
               <ArtworkImage plate={lead.plate} title={lead.title} officialImage={lead.officialImage} ratio="4/5" priority />
             ) : (
               <div className="relative" style={{ aspectRatio: "4/5" }}>
-                <ArtworkPlate plate={{ motif: "object", bg: s.palette.bg, body: "#5E5A52", skin: "#BDB6AA", accent: s.palette.accent }} title={s.title} className="absolute inset-0 h-full w-full grayscale" />
+                <ArtworkImage plate={{ motif: "object", bg: s.palette.bg, body: "#5E5A52", skin: "#BDB6AA", accent: s.palette.accent, photo: photos.studio }} title={s.title} ratio="auto" className="absolute inset-0 h-full w-full grayscale" />
               </div>
             )}
           </div>

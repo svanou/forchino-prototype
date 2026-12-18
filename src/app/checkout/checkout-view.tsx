@@ -31,6 +31,7 @@ export function CheckoutView() {
   const [mode, setMode] = useState<"guest" | "account">(s.signedIn ? "account" : "guest");
   const [f, setF] = useState({ name: "", email: "", street: "", city: "", postcode: "", country: "FR" });
   const [method, setMethod] = useState<DeliveryMethodId>("insured");
+  const [gift, setGift] = useState({ on: false, note: "", hidePrice: true });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
@@ -303,6 +304,28 @@ export function CheckoutView() {
                   </label>
                 ))}
               </fieldset>
+              <fieldset className="border border-line p-5">
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input type="checkbox" checked={gift.on} onChange={(e) => setGift({ ...gift, on: e.target.checked })} className="mt-1 accent-charcoal" />
+                  <span>
+                    <span className="block text-[15px]">{l({ en: "This is a gift", fr: "C’est un cadeau" })}</span>
+                    <span className="caption block">{l({ en: "Signature wrapping, a card written by hand at the atelier, no prices in the parcel.", fr: "Emballage signature, une carte écrite à la main à l’atelier, aucun prix dans le colis." })}</span>
+                  </span>
+                </label>
+                {gift.on && (
+                  <div className="mt-4 space-y-3 pl-7">
+                    <label className="block text-[13px] text-muted">
+                      {l({ en: "Your message, copied by hand", fr: "Votre message, recopié à la main" })}
+                      <textarea className="field mt-1 min-h-20" maxLength={240} value={gift.note} onChange={(e) => setGift({ ...gift, note: e.target.value })} placeholder={l({ en: "For your new office, with love.", fr: "Pour ton nouveau bureau, avec tendresse." })} />
+                    </label>
+                    <p className="caption tabular-nums">{gift.note.length} / 240</p>
+                    <label className="flex items-center gap-3 text-[14px]">
+                      <input type="checkbox" checked={gift.hidePrice} onChange={(e) => setGift({ ...gift, hidePrice: e.target.checked })} className="accent-charcoal" />
+                      {l({ en: "Send the invoice to me, not with the gift", fr: "M’envoyer la facture, pas avec le cadeau" })}
+                    </label>
+                  </div>
+                )}
+              </fieldset>
               <div className="border-l-2 border-bronze pl-4 text-[14px] text-charcoal/80">
                 <p>{l(dest.taxLabel)}</p>
                 <p className="caption mt-1">{l({ en: "Estimates using demonstration rates. Final amounts would be confirmed by the payment and tax provider.", fr: "Estimations aux taux de démonstration. Les montants finaux seraient confirmés par le prestataire de paiement et de taxes." })}</p>
@@ -311,7 +334,7 @@ export function CheckoutView() {
                 <button
                   className="btn btn-primary"
                   onClick={() => {
-                    track("add_shipping_info", { shipping_tier: method, country: f.country });
+                    track("add_shipping_info", { shipping_tier: method, country: f.country, gift: gift.on });
                     setStep(4);
                   }}
                 >

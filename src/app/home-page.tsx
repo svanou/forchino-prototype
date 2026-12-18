@@ -1,5 +1,6 @@
 "use client";
 
+import { photos } from "@/lib/data/photos";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
@@ -11,7 +12,6 @@ import { exhibitions } from "@/lib/data/exhibitions";
 import { studioEdition } from "@/lib/data/catalogue";
 import { workshopSteps } from "@/lib/data/stories";
 import { ArtworkImage } from "@/components/art/ArtworkImage";
-import { ArtworkPlate } from "@/components/art/ArtworkPlate";
 import { ChapterMark } from "@/components/site/Chapter";
 import { Reveal } from "@/components/ui/Reveal";
 import { Newsletter } from "@/components/site/Newsletter";
@@ -147,7 +147,7 @@ function WorksChapter() {
                     <div className="transition-transform duration-[1.6s] ease-[var(--ease-gallery)] group-hover:scale-[1.025]">
                       {s.slug === "ajustes" ? (
                         <div className="relative" style={{ aspectRatio: "16/10", background: s.palette.bg }}>
-                          <ArtworkPlate plate={{ ...plate, motif: "object" }} title="Ajustes" crop="wide" className="absolute inset-0 h-full w-full opacity-30 grayscale" />
+                          <ArtworkImage plate={{ ...plate, motif: "object", photo: photos.studio }} title="Ajustes" crop="wide" ratio="auto" label={false} className="absolute inset-0 h-full w-full opacity-30 grayscale" />
                           <div className="absolute inset-0 flex items-center justify-center">
                             <span className="display-italic text-[clamp(3rem,9vw,8rem)] text-charcoal/80">Ajustes</span>
                           </div>
@@ -255,7 +255,7 @@ function WorkshopChapter() {
         {workshopSteps.map((s, i) => (
           <li key={s.key} className="w-[78vw] shrink-0 snap-start sm:w-[46vw] lg:w-[30vw] xl:w-[24vw]">
             <ArtworkImage
-              plate={{ motif: plates[i], bg: ["#E6DFD2", "#E2DCCF", "#DAD3C5", "#E9E2D3", "#E4DED2"][i], body: ["#8C7A62", "#C9B79C", "#6E5132", "#702D32", "#3E5E4A"][i], skin: "#D8BFA2", accent: "#927656" }}
+              plate={{ motif: plates[i], bg: ["#E6DFD2", "#E2DCCF", "#DAD3C5", "#E9E2D3", "#E4DED2"][i], body: ["#8C7A62", "#C9B79C", "#6E5132", "#702D32", "#3E5E4A"][i], skin: "#D8BFA2", accent: "#927656", photo: s.photo }}
               title={l(s.title)}
               crop={(["head", "middle", "full", "middle", "base"] as const)[i]}
               ratio="3/4"

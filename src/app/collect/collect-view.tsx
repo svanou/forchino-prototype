@@ -105,7 +105,7 @@ export function CollectView() {
             </div>
           </div>
           <Link href={RELEASE_PATH} className="group grid gap-6 sm:grid-cols-2 md:col-span-7">
-            <ArtworkImage plate={golfer.plate} title={studioEdition.title} ratio="4/5" />
+            <ArtworkImage plate={golfer.plate} title={studioEdition.title} officialImage={golfer.officialImage} ratio="4/5" />
             <div className="flex flex-col justify-end">
               <p className="caption">Studio Edition No. 01</p>
               <p className="display text-[2.4rem] leading-tight group-hover:underline group-hover:underline-offset-4">The Golfer</p>

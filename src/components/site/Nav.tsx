@@ -31,13 +31,14 @@ export function Nav() {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
-  if (pathname.startsWith("/studio") || pathname.startsWith("/concept")) return null;
+  if (pathname.startsWith("/studio") || pathname.startsWith("/concept") || pathname.startsWith("/art-and-co")) return null;
 
   const links = [
     { href: "/artist", label: t("nav.artist") },
     { href: "/works", label: t("nav.works") },
     { href: "/exhibitions", label: t("nav.exhibitions") },
     { href: "/collect", label: t("nav.collect") },
+    { href: "/private-client", label: t("nav.private") },
   ];
   const solid = scrolled || !onHero;
 

@@ -8,6 +8,7 @@ const dict = {
   "nav.works": { en: "Works", fr: "Œuvres" },
   "nav.exhibitions": { en: "Exhibitions", fr: "Expositions" },
   "nav.collect": { en: "Collect", fr: "Collectionner" },
+  "nav.private": { en: "Private client", fr: "Clientèle privée" },
   "nav.account": { en: "Collector account", fr: "Espace collectionneur" },
   "nav.bag": { en: "Bag", fr: "Sac" },
   "nav.stories": { en: "Stories", fr: "Récits" },

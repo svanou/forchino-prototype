@@ -1,5 +1,6 @@
 "use client";
 
+import { photos } from "@/lib/data/photos";
 import Link from "next/link";
 import { artist } from "@/lib/data/artist";
 import { series } from "@/lib/data/series";
@@ -37,7 +38,7 @@ export function ArtistView() {
 
       <section className="wrap mt-20 grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-5">
-          <ArtworkImage plate={{ motif: "object", bg: "#E6DFD2", body: "#6B5A45", skin: "#E8B998", accent: "#927656" }} title="The studio" ratio="4/5" />
+          <ArtworkImage plate={{ motif: "object", bg: "#E6DFD2", body: "#6B5A45", skin: "#E8B998", accent: "#927656", photo: photos.portrait }} title="Guillermo Forchino in his workshop" ratio="4/5" priority />
           <p className="caption mt-3">
             {l({
               en: "The studio, Paris. A portrait of the artist would be used here with permission.",
@@ -105,7 +106,7 @@ export function ArtistView() {
               <li key={s.slug}>
                 <Link href={`/series/${s.slug}`} className="group block">
                   <ArtworkImage
-                    plate={lead?.plate ?? { motif: "object", bg: s.palette.bg, body: "#5E5A52", skin: "#BDB6AA", accent: s.palette.accent }}
+                    plate={lead?.plate ?? { motif: "object", bg: s.palette.bg, body: "#5E5A52", skin: "#BDB6AA", accent: s.palette.accent, photo: photos.studio }}
                     title={s.title}
                     ratio="3/4"
                     label={false}

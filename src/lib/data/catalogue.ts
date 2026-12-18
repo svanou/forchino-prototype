@@ -1,3 +1,4 @@
+import { photos } from "./photos";
 import type { Edition, Offer, Product, Release } from "../types";
 import { artworkBySlug } from "./artworks";
 
@@ -94,7 +95,7 @@ export const objects: Product[] = [
     offerId: "of-obj-catalogue",
     priceEUR: 85,
     speculative: true,
-    plate: { motif: "object", bg: "#E9E2D3", body: "#702D32", skin: "#E8B998", accent: "#C9A86A" },
+    plate: { motif: "object", bg: "#E9E2D3", body: "#702D32", skin: "#E8B998", accent: "#C9A86A", photo: photos.collections },
   },
   {
     id: "obj-poster",
@@ -104,7 +105,7 @@ export const objects: Product[] = [
     offerId: "of-obj-poster",
     priceEUR: 120,
     speculative: true,
-    plate: { motif: "object", bg: "#ECE6DA", body: "#191918", skin: "#E8B998", accent: "#927656" },
+    plate: { motif: "object", bg: "#ECE6DA", body: "#191918", skin: "#E8B998", accent: "#927656", photo: photos.exhibitionVisual },
   },
   {
     id: "obj-miniature",
@@ -114,7 +115,7 @@ export const objects: Product[] = [
     offerId: "of-obj-miniature",
     priceEUR: 380,
     speculative: true,
-    plate: { motif: "wine", bg: "#EAE4D9", body: "#702D32", skin: "#E8B998", accent: "#C9A86A" },
+    plate: { motif: "wine", bg: "#EAE4D9", body: "#702D32", skin: "#E8B998", accent: "#C9A86A", photo: photos.wineTaster },
   },
 ];
 
@@ -128,7 +129,7 @@ export const studioEditionProduct: Product = {
   artworkSlug: "the-golfer",
   offerId: "of-the-golfer-studio-01",
   priceEUR: 950,
-  plate: { motif: "golfer", bg: "#E9E2D3", body: "#3E5E4A", skin: "#E8B998", accent: "#C9A86A" },
+  plate: { motif: "golfer", bg: "#E9E2D3", body: "#3E5E4A", skin: "#E8B998", accent: "#C9A86A", photo: photos.golfer },
 };
 
 export const productById = (id: string): Product | undefined =>

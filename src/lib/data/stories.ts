@@ -1,3 +1,4 @@
+import { photos } from "./photos";
 import type { Story } from "../types";
 
 export const stories: Story[] = [
@@ -10,7 +11,7 @@ export const stories: Story[] = [
       fr: "Une formation de restaurateur, une installation à Paris en 1985, et quatre décennies de personnages.",
     },
     basis: { en: "Editorial concept based on the published biography.", fr: "Concept éditorial fondé sur la biographie publiée." },
-    plate: { motif: "pair", bg: "#E9E2D3", body: "#3B5B7A", skin: "#E8B998", accent: "#927656" },
+    plate: { motif: "pair", bg: "#E9E2D3", body: "#3B5B7A", skin: "#E8B998", accent: "#927656", photo: photos.studio },
     body: [
       {
         en: "Guillermo Forchino was born in Rosario in 1952. He studied Fine Arts at the National University of Rosario before a French government scholarship brought him to Paris 1 Panthéon-Sorbonne to study restoration and conservation.",
@@ -38,7 +39,7 @@ export const stories: Story[] = [
       en: "Editorial concept. The reference to Cennini appears in the artist’s published biography.",
       fr: "Concept éditorial. La référence à Cennini figure dans la biographie publiée de l’artiste.",
     },
-    plate: { motif: "object", bg: "#E6DFD2", body: "#6B5A45", skin: "#E8B998", accent: "#927656" },
+    plate: { motif: "object", bg: "#E6DFD2", body: "#6B5A45", skin: "#E8B998", accent: "#927656", photo: photos.portrait },
     body: [
       {
         en: "The artist’s biography recalls that his restoration training led him to Cennino Cennini’s fifteenth-century treatise, Il libro dell’arte, which he read “as if it were a novel”.",
@@ -62,7 +63,7 @@ export const stories: Story[] = [
       en: "Original editorial concept written for this prototype. Not a statement by the artist.",
       fr: "Concept éditorial original écrit pour ce prototype. Pas une déclaration de l’artiste.",
     },
-    plate: { motif: "golfer", bg: "#E3E6D8", body: "#3E5E4A", skin: "#E8B998", accent: "#C9A86A" },
+    plate: { motif: "golfer", bg: "#E3E6D8", body: "#3E5E4A", skin: "#E8B998", accent: "#C9A86A", photo: photos.golferAlt },
     body: [
       {
         en: "The archive is full of golfers: The Golfer (Fore), Lady Golf, Golf Cart – The Next Hole, Golfer in the Rough, The Putter. Few settings offer such a perfect stage for human seriousness.",
@@ -83,7 +84,7 @@ export const stories: Story[] = [
       fr: "Desafinados et les hôpitaux de Rosario : la série où tout a commencé.",
     },
     basis: { en: "Editorial concept based on the published series description.", fr: "Concept éditorial fondé sur la description publiée de la série." },
-    plate: { motif: "papier", bg: "#D9D0C3", body: "#8C7A62", skin: "#C9B79C", accent: "#3A2F25" },
+    plate: { motif: "papier", bg: "#D9D0C3", body: "#8C7A62", skin: "#C9B79C", accent: "#3A2F25", photo: photos.scream },
     body: [
       {
         en: "Long before the sunlit comedies, there were the Desafinados — the ‘out of tune’. Inspired by visits to psychiatric hospitals in Rosario, these papier-mâché figures speak of confinement, isolation and institutional violence.",
@@ -102,6 +103,7 @@ export const storyBySlug = (slug: string) => stories.find((s) => s.slug === slug
 export const workshopSteps = [
   {
     key: "sketch",
+    photo: photos.studio,
     title: { en: "Sketching", fr: "Le dessin" },
     text: {
       en: "A character begins as an observation: a posture, a habit, a moment of self-importance.",
@@ -111,6 +113,7 @@ export const workshopSteps = [
   },
   {
     key: "model",
+    photo: photos.portrait,
     title: { en: "Modelling", fr: "Le modelage" },
     text: {
       en: "The figure is modelled by hand, exaggeration carefully measured so that it reveals rather than mocks.",
@@ -120,6 +123,7 @@ export const workshopSteps = [
   },
   {
     key: "cast",
+    photo: photos.benchFigures,
     title: { en: "Casting", fr: "Le tirage" },
     text: {
       en: "Moulds are taken and the work is cast in resin, silicone or, more recently, bronze.",
@@ -129,6 +133,7 @@ export const workshopSteps = [
   },
   {
     key: "paint",
+    photo: photos.luggageCar,
     title: { en: "Painting", fr: "La peinture" },
     text: {
       en: "Surfaces are painted by hand. In 2014 the artist trained in silicone painting techniques in A Coruña.",
@@ -138,6 +143,7 @@ export const workshopSteps = [
   },
   {
     key: "finish",
+    photo: photos.golfer,
     title: { en: "Finishing", fr: "La finition" },
     text: {
       en: "Details, patinas and final checks in the Paris studio before a work is signed.",

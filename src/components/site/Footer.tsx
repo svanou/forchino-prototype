@@ -9,7 +9,7 @@ import { DEMO_RATES_DATE } from "@/lib/currency";
 export function Footer() {
   const { t, lang } = useT();
   const pathname = usePathname();
-  if (pathname.startsWith("/studio") || pathname.startsWith("/concept")) return null;
+  if (pathname.startsWith("/studio") || pathname.startsWith("/concept") || pathname.startsWith("/art-and-co")) return null;
   const cols = [
     { title: lang === "fr" ? "Découvrir" : "Discover", links: [["/artist", t("nav.artist")], ["/works", t("nav.works")], ["/stories", t("nav.stories")], ["/exhibitions", t("nav.exhibitions")]] },
     { title: lang === "fr" ? "Collectionner" : "Collect", links: [["/collect", t("nav.collect")], ["/releases", t("nav.releases")], ["/account", t("nav.account")], ["/cart", t("nav.bag")]] },
@@ -44,7 +44,13 @@ export function Footer() {
         ))}
       </div>
       <div className="wrap flex flex-col gap-4 border-t border-ivory/10 py-6 text-[12px] text-ivory/50 md:flex-row md:items-center md:justify-between">
-        <p>{t("prototype")} · {lang === "fr" ? "Taux de démonstration au" : "Demonstration rates as of"} {DEMO_RATES_DATE}</p>
+        <p>
+          {t("prototype")} · {lang === "fr" ? "Taux de démonstration au" : "Demonstration rates as of"} {DEMO_RATES_DATE}
+        </p>
+        <Link href="/art-and-co" className="group order-first flex items-baseline gap-2 text-ivory/70 md:order-none">
+          <span>Powered by</span>
+          <span className="display text-[1.25rem] leading-none text-ivory group-hover:underline group-hover:underline-offset-4">Art &amp; Co</span>
+        </Link>
         <div className="flex items-center gap-6 text-ivory/80">
           <LangSwitch />
           <CurrencySelect />

@@ -209,6 +209,27 @@ export function ReleaseView() {
           </div>
           <div className="md:col-span-6 md:col-start-7">
             <AcquirePanel />
+            <div className="mt-10 grid gap-6 border-t border-ivory/15 pt-8 text-[14px] sm:grid-cols-2">
+              <div>
+                <p className="text-ivory/60">{l({ en: "Every piece arrives with", fr: "Chaque pièce arrive avec" })}</p>
+                <ul className="mt-3 space-y-1.5 text-ivory/85">
+                  {[
+                    l({ en: "Its number, under the base", fr: "Son numéro, sous le socle" }),
+                    l({ en: "A fitted archival crate and cotton gloves", fr: "Une caisse d’archive sur mesure et des gants en coton" }),
+                    l({ en: "A letter from the atelier", fr: "Une lettre de l’atelier" }),
+                  ].map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-ivory/60">{l({ en: "Prefer to see it first?", fr: "Envie de la voir d’abord ?" })}</p>
+                <Link href="/private-client#viewing" className="link mt-3 inline-block text-ivory">
+                  {l({ en: "Book a private viewing", fr: "Réserver une présentation privée" })}
+                </Link>
+                <p className="mt-2 text-[13px] text-ivory/55">{l({ en: "Paris, at home or by video.", fr: "À Paris, chez vous ou en visio." })}</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

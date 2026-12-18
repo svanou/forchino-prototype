@@ -67,6 +67,28 @@ export function AccountOverview() {
         </dl>
       </header>
 
+      <section className="mt-12 grid gap-px bg-line md:grid-cols-2" aria-label={l({ en: "Your relationship with the studio", fr: "Votre relation avec l’atelier" })}>
+        <div className="bg-paper p-6">
+          <p className="text-[13px] text-muted">Le Cercle Forchino</p>
+          <p className="display-italic mt-1 text-[2rem]">{items.length >= 3 ? "Collectionneur" : "Ami"}</p>
+          <p className="mt-2 text-[14px] text-charcoal/75">
+            {items.length >= 3
+              ? l({ en: "Private-sale window, a named advisor and a yearly atelier visit.", fr: "Fenêtre de vente privée, un conseiller dédié et une visite d’atelier par an." })
+              : l({ en: `${3 - items.length} more work${3 - items.length > 1 ? "s" : ""} to Collectionneur: private-sale window and a yearly atelier visit.`, fr: `Encore ${3 - items.length} œuvre${3 - items.length > 1 ? "s" : ""} avant Collectionneur : fenêtre de vente privée et visite d’atelier annuelle.` })}
+          </p>
+          <Link href="/private-client#cercle" className="link mt-4 inline-block text-[13px]">{l({ en: "About the Cercle", fr: "À propos du Cercle" })}</Link>
+        </div>
+        <div className="bg-paper p-6">
+          <p className="text-[13px] text-muted">{l({ en: "Your advisor", fr: "Votre conseillère" })} <span className="text-bronze" title={l({ en: "Demonstration value", fr: "Valeur de démonstration" })}>†</span></p>
+          <p className="display mt-1 text-[2rem]">Élise Marchand</p>
+          <p className="mt-2 text-[14px] text-charcoal/75">{l({ en: "Replies within four hours · French, English, Italian", fr: "Répond sous quatre heures · français, anglais, italien" })}</p>
+          <div className="mt-4 flex flex-wrap gap-5 text-[13px]">
+            <Link href="/private-client#viewing" className="link">{l({ en: "Book a private viewing", fr: "Réserver une présentation" })}</Link>
+            <span className="text-muted">{l({ en: "Message (demo, not sent)", fr: "Message (démo, non envoyé)" })}</span>
+          </div>
+        </div>
+      </section>
+
       <section className="mt-16" aria-labelledby="col">
         <div className="flex items-baseline justify-between border-t border-line pt-4">
           <h2 id="col" className="display text-[2rem]">
