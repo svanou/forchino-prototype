@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { artandco } from "@/lib/data/artandco";
@@ -76,6 +76,76 @@ function Letters({ text, delay = 0, className = "", style }: { text: string; del
         </motion.span>
       ))}
     </span>
+  );
+}
+
+function Words({ text, className = "", style, delay = 0 }: { text: string; className?: string; style?: React.CSSProperties; delay?: number }) {
+  return (
+    <>
+      {text.split(" ").map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+          <motion.span
+            className={`inline-block ${className}`}
+            style={style}
+            initial={{ y: "110%" }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, margin: "-8% 0px" }}
+            transition={{ duration: 1.1, delay: delay + i * 0.06, ease }}
+          >
+            {w}
+          </motion.span>
+          {"\u00a0"}
+        </span>
+      ))}
+    </>
+  );
+}
+
+/* ---------- Entrance: the ampersand is drawn in gold, then the curtain lifts ---------- */
+function Curtain() {
+  const [show, setShow] = useState(true);
+  useEffect(() => {
+    if (navigator.webdriver || window.matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("ac-curtain")) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setShow(false);
+      return;
+    }
+    sessionStorage.setItem("ac-curtain", "1");
+    const t = setTimeout(() => setShow(false), 1900);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.div
+          aria-hidden
+          className="fixed inset-0 z-[120] flex items-center justify-center"
+          style={{ background: N }}
+          exit={{ clipPath: "inset(0 0 100% 0)" }}
+          transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
+        >
+          <svg viewBox="0 0 120 120" className="h-40 w-40">
+            <motion.text
+              x="60"
+              y="92"
+              textAnchor="middle"
+              fontSize="104"
+              fontStyle="italic"
+              fontFamily="var(--font-cormorant), Georgia, serif"
+              fill="transparent"
+              stroke={GOLD}
+              strokeWidth="0.8"
+              strokeDasharray="400"
+              initial={{ strokeDashoffset: 400, fill: "rgba(191,143,58,0)" }}
+              animate={{ strokeDashoffset: 0, fill: "rgba(191,143,58,1)" }}
+              transition={{ strokeDashoffset: { duration: 1.3, ease: "easeInOut" }, fill: { duration: 0.5, delay: 1.1 } }}
+            >
+              &amp;
+            </motion.text>
+          </svg>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 
@@ -199,10 +269,100 @@ const PROMISES: { at: string; idea: L; promise: L; forArtist: L; Diagram: () => 
   },
 ];
 
+/* ---------- Interview timeline: where each promise sits in the 3 Nov 2026 interview ---------- */
+function toSec(at: string) {
+  const [m, sec] = at.split(":").map(Number);
+  return m * 60 + sec;
+}
+function InterviewTimeline({ active, onPick }: { active: number; onPick: (i: number) => void }) {
+  const { l } = useT();
+  const max = 12 * 60;
+  const pos = (toSec(PROMISES[active].at) / max) * 100;
+  return (
+    <div className="mt-10">
+      <div className="flex items-baseline justify-between text-[10px] uppercase tracking-[0.2em] text-muted">
+        <span>{l({ en: "In the interview", fr: "Dans l’entretien" })}</span>
+        <span className="tabular-nums">00:00 · 12:00</span>
+      </div>
+      <div className="relative mt-4 h-8">
+        <div className="absolute inset-x-0 top-1/2 h-px bg-line" />
+        <motion.div className="absolute left-0 top-1/2 h-px origin-left" style={{ background: GOLD, width: "100%" }} animate={{ scaleX: pos / 100 }} transition={{ duration: 0.8, ease }} />
+        {PROMISES.map((p, i) => {
+          const x = (toSec(p.at) / max) * 100;
+          return (
+            <button
+              key={p.at}
+              onClick={() => onPick(i)}
+              className="group absolute top-1/2 -translate-x-1/2 -translate-y-1/2 p-2"
+              style={{ left: `${x}%` }}
+              aria-label={`${l(p.promise)}, ≈ ${p.at}`}
+            >
+              <span className={`block rotate-45 transition-all duration-500 ${i === active ? "h-3 w-3" : "h-2 w-2 bg-stone group-hover:bg-charcoal"}`} style={i <= active ? { background: GOLD } : undefined} />
+              <span className={`absolute left-1/2 top-7 -translate-x-1/2 text-[10px] tabular-nums transition-opacity ${i === active ? "text-charcoal opacity-100" : "text-muted opacity-0 group-hover:opacity-100"}`}>{p.at}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Side rail: chapters of the page ---------- */
+function SideRail({ items }: { items: { id: string; n: string; label: string }[] }) {
+  const [cur, setCur] = useState(items[0].id);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setCur(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    items.forEach((it) => {
+      const el = document.getElementById(it.id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [items]);
+  return (
+    <nav aria-label="Sections" className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 mix-blend-difference xl:block">
+      <ul className="space-y-4 text-right">
+        {items.map((it) => (
+          <li key={it.id}>
+            <a href={`#${it.id}`} className="group flex items-center justify-end gap-3 text-[10px] uppercase tracking-[0.2em] text-white">
+              <span className={`transition-all duration-500 translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-90`}>{it.label}</span>
+              <span className={`display-italic text-[13px] normal-case tracking-normal transition-opacity ${cur === it.id ? "opacity-100" : "opacity-50"}`}>{it.n}</span>
+              <span className={`block h-px bg-white transition-all duration-500 ${cur === it.id ? "w-8" : "w-3 opacity-50"}`} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 /* ---------- Before / after network ---------- */
 function ModelSwitch() {
   const { l } = useT();
-  const [after, setAfter] = useState(true);
+  const [after, setAfter] = useState(false);
+  const touched = useRef(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && !touched.current) {
+          t = setTimeout(() => !touched.current && setAfter(true), 1400);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      if (t) clearTimeout(t);
+    };
+  }, []);
   const nodes = after
     ? [
         { id: "a", x: 50, y: 50, r: 9, label: l({ en: "Artist", fr: "Artiste" }), gold: true },
@@ -214,13 +374,16 @@ function ModelSwitch() {
     return { x: 50 + Math.cos(t) * 34, y: 50 + Math.sin(t) * 34 };
   });
   return (
-    <div>
+    <div ref={box}>
       <div className="flex border border-ivory/30 text-[13px]" role="tablist">
         {[
           [false, l({ en: "Through intermediaries", fr: "Par intermédiaires" })],
           [true, l({ en: "With Art&Co", fr: "Avec Art&Co" })],
         ].map(([v, lab]) => (
-          <button key={String(v)} role="tab" aria-selected={after === v} onClick={() => setAfter(Boolean(v))} className={`relative flex-1 px-4 py-2.5 text-[12px] uppercase tracking-[0.14em] transition-colors duration-500 ${after === v ? "text-charcoal" : "text-ivory/70 hover:text-ivory"}`}>
+          <button key={String(v)} role="tab" aria-selected={after === v} onClick={() => {
+              touched.current = true;
+              setAfter(Boolean(v));
+            }} className={`relative flex-1 px-4 py-2.5 text-[12px] uppercase tracking-[0.14em] transition-colors duration-500 ${after === v ? "text-charcoal" : "text-ivory/70 hover:text-ivory"}`}>
             {after === v && <motion.span layoutId="model-tab" className="absolute inset-0 -z-0 bg-ivory" transition={{ duration: 0.6, ease }} />}
             <span className="relative">{lab as string}</span>
           </button>
@@ -290,11 +453,38 @@ export function ArtAndCoView() {
   const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
   const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
   const titleY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
+  const founderRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: fP } = useScroll({ target: founderRef, offset: ["start end", "end start"] });
+  const fY = useTransform(fP, [0, 1], ["-6%", reduce ? "-6%" : "6%"]);
   const [active, setActive] = useState(0);
   const P = PROMISES[active];
+  const story = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: storyP } = useScroll({ target: story, offset: ["start start", "end end"] });
+  const storyBar = useSpring(storyP, { stiffness: 80, damping: 24 });
+  useMotionValueEvent(storyP, "change", (v) => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+    setActive(Math.min(PROMISES.length - 1, Math.max(0, Math.floor(v * PROMISES.length))));
+  });
+  const pick = (i: number) => {
+    setActive(i);
+    const el = story.current;
+    if (el && window.matchMedia("(min-width: 1024px)").matches) {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const span = el.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: top + span * ((i + 0.5) / PROMISES.length), behavior: reduce ? "auto" : "smooth" });
+    }
+  };
+  const railItems = [
+    { id: "why", n: "01", label: l({ en: "Promises", fr: "Promesses" }) },
+    { id: "model", n: "02", label: l({ en: "The model", fr: "Le modèle" }) },
+    { id: "founder", n: "03", label: l({ en: "Founder", fr: "Fondateur" }) },
+    { id: "artists", n: "04", label: l({ en: "Artists", fr: "Artistes" }) },
+  ];
 
   return (
     <div className="bg-ivory">
+      <Curtain />
+      <SideRail items={railItems} />
       <header className="absolute inset-x-0 top-0 z-20">
         <div className="wrap flex items-center justify-between py-6 text-[13px] text-ivory/80">
           <Link href="/" className="link-reveal flex items-center gap-2">
@@ -374,12 +564,13 @@ export function ArtAndCoView() {
       </div>
 
       {/* Why: interactive promises */}
-      <section id="why" className="wrap scroll-mt-10 py-28 md:py-40">
+      <section id="why" className="wrap scroll-mt-10 pt-28 md:pt-40 pb-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-6">
             <Eyebrow n="01">{l({ en: "Why artists work with Art&Co", fr: "Pourquoi travailler avec Art&Co" })}</Eyebrow>
             <h2 className="display mt-6 text-[clamp(2.6rem,5.4vw,4.8rem)] leading-[0.92]">
-              {l({ en: "Six promises,", fr: "Six promesses," })} <span className="display-italic" style={{ color: "#927656" }}>{l({ en: "in the founder’s words.", fr: "dans les mots du fondateur." })}</span>
+              <Words text={l({ en: "Six promises,", fr: "Six promesses," })} />
+              <Words text={l({ en: "in the founder’s words.", fr: "dans les mots du fondateur." })} className="display-italic" style={{ color: "#927656" }} delay={0.15} />
             </h2>
           </div>
           <p className="text-[16px] leading-relaxed text-charcoal/75 md:col-span-5 md:col-start-8 md:pt-14">
@@ -390,13 +581,16 @@ export function ArtAndCoView() {
           </p>
         </div>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-12">
-          <ol className="lg:col-span-6">
+        <div ref={story} className="relative mt-16 lg:h-[460vh]">
+        <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center">
+        <motion.span aria-hidden className="absolute left-0 top-0 hidden h-full w-px origin-top lg:block" style={{ background: GOLD, scaleY: storyBar, left: "-2rem" }} />
+        <div className="grid w-full gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+          <ol>
             {PROMISES.map((p, i) => (
               <li key={p.at}>
                 <button
-                  onClick={() => setActive(i)}
-                  onMouseEnter={() => setActive(i)}
+                  onClick={() => pick(i)}
                   aria-pressed={active === i}
                   className="group relative flex w-full items-baseline gap-5 border-t border-line py-5 text-left"
                 >
@@ -410,7 +604,9 @@ export function ArtAndCoView() {
               </li>
             ))}
           </ol>
-          <div className="lg:sticky lg:top-24 lg:col-span-5 lg:col-start-8 lg:self-start">
+          <InterviewTimeline active={active} onPick={pick} />
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8 lg:self-center">
             <AnimatePresence mode="wait">
               <motion.div key={active} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.5, ease }} className="relative p-8 text-ivory md:p-10" style={{ background: N }}>
                 {["left-3 top-3 border-l border-t", "right-3 top-3 border-r border-t", "bottom-3 left-3 border-b border-l", "bottom-3 right-3 border-b border-r"].map((c) => (
@@ -430,15 +626,18 @@ export function ArtAndCoView() {
             </AnimatePresence>
           </div>
         </div>
+        </div>
+        </div>
       </section>
 
       {/* Model switch */}
-      <section className="py-28 text-ivory md:py-40" style={{ background: N }}>
+      <section id="model" className="py-28 text-ivory md:py-40" style={{ background: N }}>
         <div className="wrap grid items-center gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Eyebrow n="02" light>{l({ en: "From dependence to a direct channel", fr: "De la dépendance à un canal direct" })}</Eyebrow>
             <h2 className="display mt-6 text-[clamp(2.6rem,5.4vw,4.8rem)] leading-[0.92]">
-              {l({ en: "Not one show,", fr: "Pas une exposition," })} <span className="display-italic" style={{ color: GOLD }}>{l({ en: "then silence.", fr: "puis le silence." })}</span>
+              <Words text={l({ en: "Not one show,", fr: "Pas une exposition," })} />
+              <Words text={l({ en: "then silence.", fr: "puis le silence." })} className="display-italic" style={{ color: GOLD }} delay={0.2} />
             </h2>
             <p className="mt-8 max-w-lg text-[16px] leading-relaxed text-ivory/75">
               {l({
@@ -460,7 +659,7 @@ export function ArtAndCoView() {
       </section>
 
       {/* Founder */}
-      <section className="wrap py-28 md:py-40">
+      <section id="founder" ref={founderRef} className="wrap py-28 md:py-40">
         <div className="grid items-center gap-14 md:grid-cols-12">
           <Reveal className="md:col-span-5">
             <motion.div
@@ -471,14 +670,15 @@ export function ArtAndCoView() {
               viewport={{ once: true, margin: "-10% 0px" }}
               transition={{ duration: 1.6, ease }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={a.founder.photo} alt={`${a.founder.name}, founder`} className="absolute inset-0 h-full w-full object-cover grayscale" loading="lazy" />
+              <motion.img src={a.founder.photo} alt={`${a.founder.name}, founder`} className="absolute inset-[-8%_0] h-[116%] w-full object-cover grayscale" style={{ y: fY }} loading="lazy" />
               <span className="absolute bottom-2 left-2 bg-paper/80 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.14em] text-muted">© THMG · thehonourablemerchantsgroup.com</span>
             </motion.div>
           </Reveal>
           <div className="md:col-span-6 md:col-start-7">
             <Eyebrow n="03">{l({ en: "The founder", fr: "Le fondateur" })}</Eyebrow>
-            <h2 className="display mt-6 text-[clamp(2.8rem,6vw,5.2rem)] leading-[0.9]">{a.founder.name}</h2>
+            <h2 className="display mt-6 text-[clamp(2.8rem,6vw,5.2rem)] leading-[0.9]">
+              <Words text={a.founder.name} />
+            </h2>
             <p className="mt-4 text-[14px] text-muted">{l({ en: "Founder of THMG, Art&Co’s parent group · former CEO of Audemars Piguet", fr: "Fondateur de THMG, maison mère d’Art&Co · ancien PDG d’Audemars Piguet" })}</p>
             <p className="mt-10 text-[17px] leading-relaxed text-charcoal/80">
               {l({
@@ -501,7 +701,7 @@ export function ArtAndCoView() {
       </section>
 
       {/* Artists */}
-      <section className="bg-paper py-28 md:py-40">
+      <section id="artists" className="bg-paper py-28 md:py-40">
         <div className="wrap">
           <Eyebrow n="04">{l({ en: "Artists on the platform", fr: "Les artistes de la plateforme" })}</Eyebrow>
           <h2 className="display mt-6 text-[clamp(2.8rem,6vw,5.2rem)] leading-[0.9]">
@@ -509,11 +709,31 @@ export function ArtAndCoView() {
           </h2>
           <ul className="mt-16 grid gap-8 md:grid-cols-12">
             {a.artists.map((x) => (
-              <li key={x.name} className="md:col-span-7">
-                <Link href={x.href} className="group block" data-cursor="view">
-                  <div className="relative overflow-hidden bg-line" style={{ aspectRatio: "16/11" }}>
+              <li key={x.name} className="md:col-span-7 [perspective:1600px]">
+                <Link
+                  href={x.href}
+                  className="group block"
+                  data-cursor="view"
+                  onPointerMove={(e) => {
+                    if (reduce || e.pointerType !== "mouse") return;
+                    const r = e.currentTarget.getBoundingClientRect();
+                    const px = (e.clientX - r.left) / r.width - 0.5;
+                    const py = (e.clientY - r.top) / r.height - 0.5;
+                    const card = e.currentTarget.firstElementChild as HTMLElement;
+                    card.style.transform = `rotateY(${px * 5}deg) rotateX(${-py * 5}deg)`;
+                    card.style.setProperty("--gx", `${(px + 0.5) * 100}%`);
+                    card.style.setProperty("--gy", `${(py + 0.5) * 100}%`);
+                  }}
+                  onPointerLeave={(e) => {
+                    (e.currentTarget.firstElementChild as HTMLElement).style.transform = "";
+                  }}
+                >
+                  <div className="relative overflow-hidden bg-line transition-transform duration-700 ease-[var(--ease-gallery)] [transform-style:preserve-3d]" style={{ aspectRatio: "16/11" }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={x.photo} alt={x.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.8s] ease-[var(--ease-gallery)] group-hover:scale-[1.04]" loading="lazy" />
+                    <img src={x.photo} alt={x.name} className="absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-[1.8s] ease-[var(--ease-gallery)] group-hover:scale-[1.04] group-hover:opacity-0" loading="lazy" />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={photos.golfer} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition-[transform,opacity] duration-[1.8s] ease-[var(--ease-gallery)] group-hover:scale-100 group-hover:opacity-100" loading="lazy" />
+                    <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100" style={{ background: "radial-gradient(400px circle at var(--gx,50%) var(--gy,50%), rgba(255,236,200,0.18), transparent 60%)" }} />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-ivory md:p-8">
                       <p className="display text-[clamp(2.2rem,4vw,3.4rem)] leading-none">{x.name}</p>
                       <p className="mt-2 text-[13px] text-ivory/75">{l(x.discipline)}</p>
@@ -537,6 +757,25 @@ export function ArtAndCoView() {
               </p>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden py-32 text-ivory md:py-44" style={{ background: N }}>
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "radial-gradient(circle, rgba(191,143,58,0.16), transparent 65%)" }} />
+        <div className="wrap relative text-center">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-ivory/50">{l({ en: "The founder’s aim", fr: "L’ambition du fondateur" })}</p>
+          <h2 className="display mx-auto mt-8 max-w-5xl text-[clamp(2.8rem,7vw,6.4rem)] leading-[0.95]">
+            <Words text={l({ en: "Bring the artist", fr: "Rapprocher l’artiste" })} />
+            <Words text={l({ en: "and the collector closer.", fr: "et le collectionneur." })} className="display-italic" style={{ color: GOLD }} delay={0.2} />
+          </h2>
+          <div className="mt-14 flex flex-col items-center justify-center gap-5 sm:flex-row">
+            <a href={a.interview.url} target="_blank" rel="noreferrer" className="btn btn-light" data-magnetic>
+              <Play size={14} strokeWidth={1.5} /> {l({ en: "Watch the interview", fr: "Voir l’entretien" })}
+            </a>
+            <Link href="/" className="btn btn-ghost border-ivory/40 text-ivory" style={{ ["--sweep" as string]: GOLD }}>
+              {l({ en: "Explore the Forchino concept", fr: "Découvrir le concept Forchino" })} <ArrowUpRight size={14} strokeWidth={1.25} />
+            </Link>
+          </div>
         </div>
       </section>
 

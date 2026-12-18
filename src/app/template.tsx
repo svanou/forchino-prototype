@@ -1,19 +1,21 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { usePathname } from "next/navigation";
 
 /**
  * Page transition: an ivory veil lifts with a gold hairline, then the page settles in.
  */
 export default function Template({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
+  const navy = usePathname().startsWith("/art-and-co");
   const ease = [0.76, 0, 0.24, 1] as const;
   return (
     <>
       {!reduce && (
         <motion.div
           aria-hidden
-          className="pointer-events-none fixed inset-0 z-[80] origin-top bg-ivory"
+          className={`pointer-events-none fixed inset-0 z-[80] origin-top ${navy ? "bg-[#0F1B2D]" : "bg-ivory"}`}
           initial={{ scaleY: 1 }}
           animate={{ scaleY: 0 }}
           transition={{ duration: 0.9, ease, delay: 0.05 }}
