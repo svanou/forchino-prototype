@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PlateStyle } from "@/lib/types";
 import { ArtworkPlate, type PlateCrop } from "./ArtworkPlate";
 import { useT } from "@/lib/i18n";
@@ -52,14 +52,35 @@ export function ArtworkImage({
   const [failed, setFailed] = useState(false);
   const src = officialImage ?? PHOTO_BY_PLATE.get(plate) ?? plate.photo;
   const useOfficial = MODE === "official" && !!src && !failed;
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(true);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || priority || typeof IntersectionObserver === "undefined") return;
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.95) return;
+    setShown(false);
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [priority]);
   return (
-    <div className={`relative overflow-hidden bg-line ${className}`} style={{ aspectRatio: ratio }}>
+    <div ref={ref} data-shown={shown} className={`art-frame art-reveal relative overflow-hidden ${className}`} style={{ aspectRatio: ratio }}>
+      <div className="art-zoom absolute inset-0">
       {useOfficial ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
           alt={`${title}, by Guillermo Forchino`}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="art-photo absolute inset-0 h-full w-full object-cover"
           style={PHOTO_CROP[crop]}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
@@ -68,8 +89,9 @@ export function ArtworkImage({
       ) : (
         <ArtworkPlate plate={plate} title={title} crop={crop} seed={seed} className="absolute inset-0 h-full w-full" />
       )}
+      </div>
       {label && (
-        <span className="pointer-events-none absolute bottom-2 left-2 bg-paper/80 px-1.5 py-0.5 text-[10px] tracking-wide text-muted backdrop-blur-[2px]">
+        <span className="pointer-events-none absolute bottom-2 left-2 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.16em] text-muted/80">
           {useOfficial ? "© Guillermo Forchino · forchino.com" : t("conceptPlate")}
         </span>
       )}

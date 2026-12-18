@@ -17,6 +17,7 @@ const dict = {
   "nav.close": { en: "Close", fr: "Fermer" },
   "hero.title1": { en: "The extraordinary art", fr: "L’art extraordinaire" },
   "hero.title2": { en: "of being human.", fr: "d’être humain." },
+  "hero.since": { en: "Sculptor", fr: "Sculpteur" },
   "hero.sub": {
     en: "Four decades of observing the world, one wonderfully imperfect character at a time.",
     fr: "Quatre décennies à observer le monde, un personnage merveilleusement imparfait à la fois.",

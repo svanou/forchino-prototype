@@ -21,6 +21,7 @@ import { Listen } from "@/components/luxe/Listen";
 import { GolferExperience } from "@/components/luxe/GolferExperience";
 import { ScaleView } from "@/components/luxe/ScaleView";
 import { Sheet } from "@/components/ui/Dialog";
+import { Loupe } from "@/components/luxe/Loupe";
 
 export function ArtworkDetail({ slug }: { slug: string }) {
   const a = artworkBySlug(slug)!;
@@ -62,14 +63,16 @@ export function ArtworkDetail({ slug }: { slug: string }) {
         </Link>
       </nav>
 
-      <div className="wrap mt-6 grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-7">
+      <div className="wrap mt-6 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="min-w-0 lg:col-span-7">
+          <Loupe src={view === "full" && imageMode === "official" ? a.officialImage : undefined}>
           <button onClick={() => setZoom(true)} className="group relative block w-full cursor-zoom-in" aria-label={l({ en: "Open zoom view", fr: "Ouvrir le zoom" })}>
             <ArtworkImage plate={a.plate} title={a.title} officialImage={a.officialImage} crop={view} ratio="4/5" priority />
             <span className="absolute right-3 top-3 bg-paper/85 p-2 opacity-70 transition-opacity group-hover:opacity-100">
               <ZoomIn size={16} strokeWidth={1.25} />
             </span>
           </button>
+          </Loupe>
           <div className="mt-3 grid grid-cols-4 gap-3" role="group" aria-label={l({ en: "Views", fr: "Vues" })}>
             {views.map((v) => (
               <button key={v.id} onClick={() => setView(v.id)} aria-pressed={view === v.id} className={`text-left ${view === v.id ? "" : "opacity-60 hover:opacity-100"}`}>
@@ -90,7 +93,7 @@ export function ArtworkDetail({ slug }: { slug: string }) {
           )}
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <p className="eyebrow">
               <Link href={`/series/${s.slug}`} className="link-reveal">
@@ -131,7 +134,8 @@ export function ArtworkDetail({ slug }: { slug: string }) {
               )}
             </div>
 
-            <section className="mt-12" aria-labelledby="acq">
+            <div aria-hidden className="hairline-gold mt-12 opacity-60" />
+            <section className="mt-10" aria-labelledby="acq">
               <h2 id="acq" className="display text-[1.9rem]">
                 {t("art.editions")}
               </h2>

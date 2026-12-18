@@ -45,20 +45,21 @@ export function ArtworkCard({ a, ratio = "4/5", size = "md", index = 0 }: { a: A
     <article className="group relative">
       <Link href={`/works/${a.slug}`} className="block" data-cursor="view">
         <div className="overflow-hidden">
-          <div className="transition-transform duration-[1.4s] ease-[var(--ease-gallery)] group-hover:scale-[1.03]">
+          <div className="transition-[transform,filter] duration-[1.6s] ease-[var(--ease-gallery)] group-hover:scale-[1.045] group-hover:brightness-[1.03]">
             <ArtworkImage plate={a.plate} title={a.title} officialImage={a.officialImage} ratio={ratio} seed={index} label={size !== "sm"} />
           </div>
         </div>
-        <div className={`mt-3 flex items-start justify-between gap-4 ${size === "sm" ? "text-[12px]" : "text-[13px]"}`}>
+        <div className={`mt-3 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4 ${size === "sm" ? "text-[12px]" : "text-[13px]"}`}>
           <div className="min-w-0">
             <h3 className={`display truncate ${size === "lg" ? "text-[1.9rem]" : size === "sm" ? "text-[1.15rem]" : "text-[1.5rem]"} leading-tight`}>{a.title}</h3>
+            <span aria-hidden className="mt-1 block h-px w-full origin-left scale-x-0 bg-[#bf8f3a] transition-transform duration-700 ease-[var(--ease-gallery)] group-hover:scale-x-100" />
             <p className="mt-1 text-muted">
               {seriesTitle(a.series)}
               {a.year.value ? `, ${a.year.value}` : ""}
             </p>
           </div>
           {size !== "sm" && (
-            <p className="shrink-0 pt-1.5 text-muted">
+            <p className="shrink-0 text-muted sm:pt-1.5">
               <AvailabilityLabel a={a} />
             </p>
           )}

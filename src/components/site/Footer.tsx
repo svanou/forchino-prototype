@@ -43,6 +43,11 @@ export function Footer() {
           </div>
         ))}
       </div>
+      <div className="wrap overflow-hidden" aria-hidden>
+        <p className="display select-none whitespace-nowrap pb-2 pt-6 text-center text-[min(27vw,28rem)] leading-[0.78] tracking-[-0.035em] text-transparent [-webkit-text-stroke:1px_rgba(191,143,58,0.5)]">
+          Forchino
+        </p>
+      </div>
       <div className="wrap flex flex-col gap-4 border-t border-ivory/10 py-6 text-[12px] text-ivory/50 md:flex-row md:items-center md:justify-between">
         <p>
           {t("prototype")} · {lang === "fr" ? "Taux de démonstration au" : "Demonstration rates as of"} {DEMO_RATES_DATE}

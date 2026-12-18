@@ -407,7 +407,7 @@ export const artworks: Artwork[] = [
     tags: ["climate", "environment", "heat", "satire"],
     availability: "archive",
     plate: P("heat", "#EBD9C2", "#E0B04A", "#B4532A"),
-    officialImage: CDN + "6ad89bc07b64ac044b3030c8_download.webp",
+    officialImage: CDN + "6ad89bbc7b64ac044b3030c8_download.webp",
   },
   {
     slug: "impassive",

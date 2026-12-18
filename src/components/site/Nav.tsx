@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useDemo } from "@/lib/store";
 import { useT } from "@/lib/i18n";
@@ -13,13 +13,26 @@ export function Nav() {
   const { t } = useT();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const bar = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState(0);
   const count = useDemo((s) => s.cart.reduce((a, l) => a + l.qty, 0));
   const onHero = pathname === "/" || pathname.startsWith("/releases/");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      // Quiet header: steps aside while reading down, returns on the way up.
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 320);
+        last = y;
+      }
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -60,10 +73,11 @@ export function Nav() {
         Skip to content
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           solid ? "border-b border-line/80 bg-ivory/85 backdrop-blur-md" : "border-b border-transparent"
-        }`}
+        } ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
+        <span aria-hidden className="absolute bottom-[-1px] left-0 h-px origin-left bg-[#bf8f3a]" ref={bar} style={{ width: "100%", transform: "scaleX(0)" }} />
         <nav className="wrap flex h-16 items-center justify-between gap-6 md:h-[4.5rem]" aria-label="Main">
           <Link href="/" className="display shrink-0 text-[1.35rem] leading-none md:text-[1.6rem]">
             Guillermo Forchino

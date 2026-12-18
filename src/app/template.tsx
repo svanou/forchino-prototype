@@ -2,11 +2,37 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
+/**
+ * Page transition: an ivory veil lifts with a gold hairline, then the page settles in.
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
+  const ease = [0.76, 0, 0.24, 1] as const;
   return (
-    <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
-      {children}
-    </motion.div>
+    <>
+      {!reduce && (
+        <motion.div
+          aria-hidden
+          className="pointer-events-none fixed inset-0 z-[80] origin-top bg-ivory"
+          initial={{ scaleY: 1 }}
+          animate={{ scaleY: 0 }}
+          transition={{ duration: 0.9, ease, delay: 0.05 }}
+        >
+          <motion.span
+            className="absolute inset-x-0 bottom-0 block h-px origin-left bg-[#bf8f3a]"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.5, ease }}
+          />
+        </motion.div>
+      )}
+      <motion.div
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {children}
+      </motion.div>
+    </>
   );
 }

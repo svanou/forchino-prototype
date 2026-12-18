@@ -3,7 +3,7 @@
 import { photos } from "@/lib/data/photos";
 import { HorizontalGallery } from "@/components/luxe/HorizontalGallery";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { useT } from "@/lib/i18n";
@@ -28,11 +28,43 @@ function Hero() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "8%"]);
+  const fade = useTransform(scrollYProgress, [0, 0.6], [1, reduce ? 1 : 0]);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rx = useSpring(useTransform(my, [-0.5, 0.5], [3, -3]), { stiffness: 60, damping: 20 });
+  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-4, 4]), { stiffness: 60, damping: 20 });
+  const tx = useSpring(useTransform(mx, [-0.5, 0.5], [-14, 14]), { stiffness: 60, damping: 20 });
   const golfer = artworkBySlug("the-golfer")!;
   return (
-    <section ref={ref} className="relative min-h-[100svh] overflow-hidden pt-16 md:pt-[4.5rem]">
+    <section
+      ref={ref}
+      className="relative min-h-[100svh] overflow-hidden pt-16 md:pt-[4.5rem]"
+      onPointerMove={(e) => {
+        if (reduce || e.pointerType !== "mouse") return;
+        const r = e.currentTarget.getBoundingClientRect();
+        mx.set((e.clientX - r.left) / r.width - 0.5);
+        my.set((e.clientY - r.top) / r.height - 0.5);
+      }}
+    >
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute left-[38%] top-[18%] hidden h-[62vh] w-[62vh] rounded-full lg:block"
+        style={{ background: "radial-gradient(circle, rgba(191,143,58,0.16), rgba(191,143,58,0) 62%)", x: tx }}
+      />
       <div className="wrap grid min-h-[calc(100svh-4.5rem)] grid-cols-1 gap-8 pb-10 lg:grid-cols-12 lg:gap-6">
-        <div className="relative z-10 flex flex-col justify-end pt-10 lg:col-span-6 lg:pb-16">
+        <motion.div style={{ opacity: fade }} className="relative z-10 flex flex-col justify-end pt-10 lg:col-span-6 lg:pb-16">
+          <motion.p
+            className="mb-10 flex items-center gap-4 text-[11px] uppercase tracking-[0.24em] text-muted"
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2, delay: 0.2 }}
+          >
+            <span>{t("hero.since")}</span>
+            <span className="text-stone">·</span>
+            <span>Rosario</span>
+            <motion.span aria-hidden className="h-px w-12 origin-left bg-bronze" initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.4, delay: 0.5, ease }} />
+            <span>Paris</span>
+          </motion.p>
           <h1 className="display text-[clamp(3rem,7vw,7.6rem)] leading-[0.9]">
             <span className="block overflow-hidden pb-[0.08em]">
               <motion.span className="block" initial={reduce ? false : { y: "105%" }} animate={{ y: 0 }} transition={{ duration: 1.3, delay: 0.35, ease }}>
@@ -56,14 +88,14 @@ function Hero() {
               </Link>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
         <motion.figure
           className="relative lg:col-span-6 lg:col-start-7"
           initial={reduce ? false : { clipPath: "inset(100% 0 0 0)" }}
           animate={{ clipPath: "inset(0% 0 0 0)" }}
           transition={{ duration: 1.6, delay: 0.1, ease }}
         >
-          <motion.div style={{ y }} className="h-full">
+          <motion.div style={{ y, rotateX: rx, rotateY: ry, transformPerspective: 1400 }} className="h-full">
             <ArtworkImage plate={golfer.plate} title={golfer.title} officialImage={golfer.officialImage} ratio="4/5" className="h-full max-h-[calc(100svh-7rem)] w-full lg:aspect-auto!" priority />
           </motion.div>
           <figcaption className="caption mt-3 flex justify-between">
@@ -74,6 +106,16 @@ function Hero() {
           </figcaption>
         </motion.figure>
       </div>
+      <motion.div
+        aria-hidden
+        style={{ opacity: fade }}
+        className="pointer-events-none absolute bottom-6 left-[46%] hidden -translate-x-1/2 flex-col items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-muted lg:flex"
+      >
+        <span>Scroll</span>
+        <span className="relative block h-12 w-px overflow-hidden bg-line">
+          <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2.4s_cubic-bezier(0.65,0,0.35,1)_infinite] bg-charcoal" />
+        </span>
+      </motion.div>
     </section>
   );
 }

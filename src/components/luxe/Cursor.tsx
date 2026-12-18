@@ -14,9 +14,28 @@ export function Cursor() {
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
     let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+    let magnet: HTMLElement | null = null;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const release = () => {
+      if (magnet) {
+        magnet.style.transform = "";
+        magnet = null;
+      }
+    };
     const move = (e: PointerEvent) => {
       x = e.clientX;
       y = e.clientY;
+      // Magnetic call-to-action buttons: they lean gently towards the pointer.
+      const m = reduce ? null : (e.target as HTMLElement | null)?.closest<HTMLElement>(".btn-primary, .btn-light, [data-magnetic]");
+      if (m !== magnet) release();
+      if (m) {
+        magnet = m;
+        const r = m.getBoundingClientRect();
+        const dx = (x - (r.left + r.width / 2)) * 0.22;
+        const dy = (y - (r.top + r.height / 2)) * 0.35;
+        m.style.transition = "transform 0.5s cubic-bezier(0.22,1,0.36,1), color 0.5s, background-color 0.3s";
+        m.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      }
       const el = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
       setLabel(el ? el.dataset.cursor || "view" : null);
     };
@@ -31,6 +50,7 @@ export function Cursor() {
     return () => {
       window.removeEventListener("pointermove", move);
       cancelAnimationFrame(raf);
+      release();
     };
   }, []);
   const text = label === "zoom" ? l({ en: "Zoom", fr: "Zoom" }) : label === "drag" ? l({ en: "Drag", fr: "Glisser" }) : l({ en: "View", fr: "Voir" });

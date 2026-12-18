@@ -69,6 +69,8 @@
     font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 0.95;
+    font-feature-settings: "liga", "dlig", "onum";
+    text-wrap: balance;
   }
   .display-italic {
     font-family: var(--font-display);
@@ -77,8 +79,9 @@
     letter-spacing: -0.015em;
   }
   .eyebrow {
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
   }
@@ -145,16 +148,42 @@
     padding: 0 1.5rem;
     font-size: 0.875rem;
     letter-spacing: 0.01em;
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s;
+    transition: background-color 0.3s, color 0.5s var(--ease-gallery), border-color 0.3s, opacity 0.3s;
     border: 1px solid transparent;
     white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--sweep, var(--color-bronze));
+    transform: translateY(101%);
+    border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+    transition: transform 0.7s var(--ease-gallery), border-radius 0.7s var(--ease-gallery);
+  }
+  .btn:hover:not(:disabled)::before {
+    transform: translateY(0);
+    border-radius: 0;
+  }
+  .btn svg {
+    transition: transform 0.6s var(--ease-gallery);
+  }
+  .btn:hover:not(:disabled) svg {
+    transform: translateX(4px);
   }
   .btn-primary {
     background: var(--color-charcoal);
     color: var(--color-ivory);
   }
-  .btn-primary:hover:not(:disabled) {
-    background: var(--color-soft);
+  .btn-primary {
+    --sweep: #2a241c;
   }
   .btn-primary:disabled {
     opacity: 0.45;
@@ -162,8 +191,10 @@
   .btn-ghost {
     border-color: currentColor;
   }
+  .btn-ghost {
+    --sweep: var(--color-charcoal);
+  }
   .btn-ghost:hover:not(:disabled) {
-    background: var(--color-charcoal);
     color: var(--color-ivory);
     border-color: var(--color-charcoal);
   }
@@ -171,8 +202,8 @@
     background: var(--color-ivory);
     color: var(--color-charcoal);
   }
-  .btn-light:hover {
-    background: #fff;
+  .btn-light {
+    --sweep: #e9dcc4;
   }
   .field {
     display: block;
@@ -273,4 +304,53 @@
 }
 @media (prefers-reduced-motion: reduce) {
   [class*="animate-[marquee"] { animation: none; }
+}
+
+/* Luxe: paper grain over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.studio ~ *::after, body:has(.studio)::after { display: none; }
+
+/* Luxe: photographs set on paper; the white studio backdrop melts into the page */
+.art-frame {
+  isolation: isolate;
+  background: #f3f0ea;
+}
+.art-frame img.art-photo {
+  mix-blend-mode: multiply;
+}
+.art-reveal {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.5s var(--ease-gallery);
+}
+.art-reveal > .art-zoom {
+  transition: transform 2.2s var(--ease-gallery);
+}
+.art-reveal[data-shown="false"] {
+  clip-path: inset(12% 0 0 0);
+}
+.art-reveal[data-shown="false"] > .art-zoom {
+  transform: scale(1.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-reveal[data-shown="false"] { clip-path: none; }
+  .art-reveal[data-shown="false"] > .art-zoom { transform: none; }
+}
+
+/* Luxe: hairline in gold */
+.hairline-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #bf8f3a 20%, #bf8f3a 80%, transparent);
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
 }
