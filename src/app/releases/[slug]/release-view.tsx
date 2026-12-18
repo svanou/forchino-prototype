@@ -12,7 +12,6 @@ import { track } from "@/lib/analytics";
 import { commerce } from "@/lib/commerce/mock-adapter";
 import { mmss, useInventory } from "@/lib/hooks/useInventory";
 import { ArtworkImage } from "@/components/art/ArtworkImage";
-import { ArtworkPlate } from "@/components/art/ArtworkPlate";
 import { ArtworkCard } from "@/components/art/ArtworkCard";
 import { Price } from "@/components/ui/Price";
 import { DemoBadge } from "@/components/ui/SourceMark";
@@ -75,7 +74,7 @@ export function ReleaseView() {
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 2, ease }}
         >
-          <ArtworkPlate plate={{ ...golfer.plate, bg: "#E4DDCF" }} title={studioEdition.title} crop="wide" className="h-full w-full" />
+          <ArtworkImage plate={{ ...golfer.plate, bg: "#E4DDCF" }} title={studioEdition.title} officialImage={golfer.officialImage} crop="wide" ratio="auto" className="h-full w-full" label={false} priority />
         </motion.div>
         <div className="relative z-10 mt-auto bg-gradient-to-t from-[#E4DDCF] via-[#E4DDCF]/80 to-transparent">
           <div className="wrap flex flex-col gap-8 pb-10 pt-32 md:flex-row md:items-end md:justify-between md:pb-14">
@@ -155,7 +154,7 @@ export function ReleaseView() {
       <section className="grid grid-cols-2 gap-2 px-2 md:grid-cols-3">
         {(["head", "middle", "base"] as const).map((c, i) => (
           <Reveal key={c} delay={i * 0.08} className={i === 2 ? "col-span-2 md:col-span-1" : ""}>
-            <ArtworkImage plate={golfer.plate} title={`${studioEdition.title} detail`} crop={c} ratio={i === 2 ? "16/10" : "4/5"} className="md:!aspect-[4/5]" seed={i} />
+            <ArtworkImage plate={golfer.plate} title={`${studioEdition.title} detail`} officialImage={golfer.officialImage} crop={c} ratio={i === 2 ? "16/10" : "4/5"} className="md:!aspect-[4/5]" seed={i} />
           </Reveal>
         ))}
       </section>
@@ -511,7 +510,7 @@ function Examine({ onClose }: { onClose: () => void }) {
   return (
     <div className="flex h-full flex-col">
       <div className="relative flex-1">
-        <ArtworkPlate plate={{ ...golfer.plate, bg: "#E4DDCF" }} title={studioEdition.title} crop={crops[angle]} slice={false} className="absolute inset-0 h-full w-full" />
+        <ArtworkImage plate={{ ...golfer.plate, bg: "#E4DDCF" }} title={studioEdition.title} officialImage={golfer.officialImage} crop={crops[angle]} ratio="auto" className="absolute inset-0 h-full w-full" />
       </div>
       <div className="flex items-center justify-between border-t border-charcoal/10 px-5 py-4 text-[13px]">
         <div className="flex gap-4" role="group" aria-label="Views">

@@ -22,7 +22,7 @@ import { RELEASE_PATH } from "@/lib/demo";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function Hero() {
-  const { t, l } = useT();
+  const { t } = useT();
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -69,7 +69,7 @@ function Hero() {
             <span>
               <em className="display-italic text-[1.05rem] text-charcoal">{golfer.title}</em>, 2026 · Comœdia Mundi
             </span>
-            <span className="hidden sm:inline">{l({ en: "Concept plate · see note", fr: "Planche conceptuelle · voir note" })}</span>
+            <span className="hidden sm:inline">© Guillermo Forchino · forchino.com</span>
           </figcaption>
         </motion.figure>
       </div>
@@ -90,7 +90,7 @@ function ArtistChapter() {
       <ChapterMark n="01" title={t("nav.artist")} />
       <div className="mt-14 grid gap-12 md:grid-cols-12">
         <Reveal className="md:col-span-4">
-          <ArtworkImage plate={artworkBySlug("hlm")!.plate} title="Desafinados, the early work" ratio="3/4" crop="head" />
+          <ArtworkImage plate={artworkBySlug("hlm")!.plate} title="Desafinados, the early work" officialImage={artworkBySlug("hlm")!.officialImage} ratio="3/4" crop="wide" />
           <p className="caption mt-3">{lang === "fr" ? "Desafinados, le papier mâché des débuts" : "Desafinados: the early papier-mâché"}</p>
         </Reveal>
         <div className="md:col-span-7 md:col-start-6 md:pt-24">
@@ -192,7 +192,7 @@ function ReleaseChapter() {
         <ChapterMark n="03" title={l({ en: "The next release", fr: "La prochaine édition" })} light />
         <div className="mt-14 grid gap-12 md:grid-cols-12">
           <Reveal className="md:col-span-6">
-            <ArtworkImage plate={{ ...golfer.plate, bg: "#2A2926" }} title={studioEdition.title} ratio="4/5" />
+            <ArtworkImage plate={{ ...golfer.plate, bg: "#2A2926" }} title={studioEdition.title} officialImage={golfer.officialImage} ratio="4/5" />
           </Reveal>
           <div className="flex flex-col justify-between md:col-span-5 md:col-start-8">
             <Reveal>

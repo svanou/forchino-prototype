@@ -21,7 +21,7 @@ export function ReleasesView() {
   const card = (
     <Link href={RELEASE_PATH} className="group grid gap-8 md:grid-cols-12">
       <div className="md:col-span-7">
-        <ArtworkImage plate={golfer.plate} title={studioEdition.title} ratio="16/10" crop="wide" />
+        <ArtworkImage plate={golfer.plate} title={studioEdition.title} officialImage={golfer.officialImage} ratio="16/10" crop="wide" />
       </div>
       <div className="flex flex-col justify-end md:col-span-4 md:col-start-9">
         <p className="caption">Studio Edition No. 01 · 2027</p>

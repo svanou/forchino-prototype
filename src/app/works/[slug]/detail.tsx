@@ -69,7 +69,7 @@ export function ArtworkDetail({ slug }: { slug: string }) {
             {views.map((v) => (
               <button key={v.id} onClick={() => setView(v.id)} aria-pressed={view === v.id} className={`text-left ${view === v.id ? "" : "opacity-60 hover:opacity-100"}`}>
                 <div className={`border ${view === v.id ? "border-charcoal" : "border-transparent"}`}>
-                  <ArtworkImage plate={a.plate} title={`${a.title} ${v.label}`} crop={v.id} ratio="1/1" label={false} officialImage={v.id === "full" ? a.officialImage : undefined} />
+                  <ArtworkImage plate={a.plate} title={`${a.title} ${v.label}`} crop={v.id} ratio="1/1" label={false} officialImage={a.officialImage} />
                 </div>
                 <span className="caption mt-1 block">{v.label}</span>
               </button>
@@ -233,7 +233,7 @@ export function ArtworkDetail({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {zoom && <ZoomViewer onClose={() => setZoom(false)} plate={a.plate} title={a.title} />}
+      {zoom && <ZoomViewer onClose={() => setZoom(false)} plate={a.plate} title={a.title} photo={imageMode === "official" ? a.officialImage : undefined} />}
       {enquiry && <EnquiryDialog key={enquiry.kind + (enquiry.edition ?? "")} artwork={a} open={!!enquiry} onClose={() => setEnquiry(null)} kind={enquiry.kind} priceEUR={enquiry.price} editionLabel={enquiry.edition} />}
     </div>
   );
@@ -248,7 +248,7 @@ function Row({ k, v }: { k: string; v: React.ReactNode }) {
   );
 }
 
-function ZoomViewer({ onClose, plate, title }: { onClose: () => void; plate: Parameters<typeof ArtworkPlate>[0]["plate"]; title: string }) {
+function ZoomViewer({ onClose, plate, title, photo }: { onClose: () => void; plate: Parameters<typeof ArtworkPlate>[0]["plate"]; title: string; photo?: string }) {
   const [origin, setOrigin] = useState("50% 50%");
   const [scale, setScale] = useState(1.8);
   useEffect(() => {
@@ -271,7 +271,12 @@ function ZoomViewer({ onClose, plate, title }: { onClose: () => void; plate: Par
         onWheel={(e) => setScale((s) => Math.min(4, Math.max(1, s - e.deltaY * 0.002)))}
       >
         <div className="h-full w-full transition-transform duration-200 ease-out" style={{ transform: `scale(${scale})`, transformOrigin: origin }}>
-          <ArtworkPlate plate={plate} title={title} slice={false} className="h-full w-full" />
+          {photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={photo} alt={`${title}, by Guillermo Forchino`} className="h-full w-full object-contain" />
+          ) : (
+            <ArtworkPlate plate={plate} title={title} slice={false} className="h-full w-full" />
+          )}
         </div>
       </div>
       <div className="absolute left-4 top-4 text-[12px] text-ivory/70">Scroll to zoom · move to explore · Esc to close</div>

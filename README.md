@@ -57,9 +57,9 @@ Suggested path: `1` → `2` → open *Explore with the Studio* in the archive �
 
 ## Imagery
 
-Artwork photography is **not** reproduced by default, because image rights were not cleared. Each work is shown with an original, generated *concept plate* (SVG, `src/components/art/ArtworkPlate.tsx`) — an interpretive illustration, clearly labelled, never a copy of a work.
+Artwork photographs are the artist’s own published images, hot-linked from forchino.com’s CDN (not re-hosted) and credited “© Guillermo Forchino · forchino.com”. All 24 works have a published photo; if one fails to load, the work falls back to an original SVG *concept plate* (`src/components/art/ArtworkPlate.tsx`). Detail crops are zooms of the same photo.
 
-If image use is authorised for a private presentation, set `NEXT_PUBLIC_IMAGE_MODE=official` (see `.env.example`). The nine works in the published shop then load the artist’s own photographs directly from forchino.com’s CDN (hot-linked, not re-hosted), with a credit, falling back to the plate if an image fails.
+Set `NEXT_PUBLIC_IMAGE_MODE=concept` (see `.env.example`) to show only the concept plates, for example where image use has not been authorised.
 
 ## Data and sources
 

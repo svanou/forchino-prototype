@@ -45,7 +45,7 @@ export function ConfirmationView() {
     <div className="min-h-screen bg-charcoal pb-24 pt-28 text-ivory md:pt-36">
       <div className="wrap grid gap-14 md:grid-cols-12">
         <motion.div className="md:col-span-5" initial={reduce ? false : { opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.6, ease }}>
-          <ArtworkImage plate={isEdition ? { ...golfer.plate, bg: "#2A2926" } : first!.plate} title={order.items[0].title} ratio="4/5" priority />
+          <ArtworkImage plate={isEdition ? { ...golfer.plate, bg: "#2A2926" } : first!.plate} officialImage={isEdition ? golfer.officialImage : undefined} title={order.items[0].title} ratio="4/5" priority />
         </motion.div>
         <div className="md:col-span-6 md:col-start-7 md:pt-10">
           <motion.p className="text-[13px] text-ivory/60" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 1 }}>

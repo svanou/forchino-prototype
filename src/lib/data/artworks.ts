@@ -186,6 +186,7 @@ export const artworks: Artwork[] = [
     tags: ["family", "ensemble", "group portrait", "resin"],
     availability: "archive",
     plate: P("family", "#ECE4D6", "#5D4A7A", "#C9A86A"),
+    officialImage: CDN + "6ad89a96f2912e757fae2ef8_download.webp",
   },
   {
     slug: "the-baseball-player",
@@ -202,6 +203,7 @@ export const artworks: Artwork[] = [
     tags: ["sport", "single figure", "humour", "resin"],
     availability: "sold",
     plate: P("figure", "#E9E4DA", "#F2EFE8", "#2E4A7A"),
+    officialImage: CDN + "6ad89b0927b5e249cb0a72bb_download.webp",
   },
   {
     slug: "the-wine-taster",
@@ -218,6 +220,7 @@ export const artworks: Artwork[] = [
     tags: ["wine", "gastronomy", "single figure", "gift", "resin"],
     availability: "enquiry",
     plate: P("wine", "#ECE3D8", "#702D32", "#C9A86A"),
+    officialImage: CDN + "6ad89bbc7b64ac044b3030bd_download.webp",
   },
   {
     slug: "the-sommelier",
@@ -234,6 +237,7 @@ export const artworks: Artwork[] = [
     tags: ["wine", "gastronomy", "single figure", "gift", "resin"],
     availability: "sold",
     plate: P("wine", "#E8E2D6", "#1F1F1F", "#702D32"),
+    officialImage: CDN + "6ad89b361257d01242a07724_download.webp",
   },
   {
     slug: "the-stewardess",
@@ -250,6 +254,7 @@ export const artworks: Artwork[] = [
     tags: ["travel", "profession", "single figure", "resin"],
     availability: "sold",
     plate: P("figure", "#E6E4DE", "#2E4A7A", "#B4343A"),
+    officialImage: CDN + "6ad87b6556e07419c1960629_download.webp",
   },
   {
     slug: "golfer-in-the-rough",
@@ -266,6 +271,7 @@ export const artworks: Artwork[] = [
     tags: ["golf", "sport", "humour", "single figure", "resin"],
     availability: "sold",
     plate: P("golfer", "#E3E6D8", "#C9A86A", "#3E5E4A"),
+    officialImage: CDN + "6ad87b6b56e07419c1960705_download.webp",
   },
   {
     slug: "the-padel-player",
@@ -282,6 +288,7 @@ export const artworks: Artwork[] = [
     tags: ["sport", "single figure", "humour", "resin"],
     availability: "sold",
     plate: P("figure", "#E7E6DE", "#E8E3D6", "#3D8FA6"),
+    officialImage: CDN + "6ad87b6656e07419c1960664_download.webp",
   },
   {
     slug: "the-london-taxi",
@@ -298,6 +305,7 @@ export const artworks: Artwork[] = [
     tags: ["vehicle", "travel", "city", "ensemble", "resin"],
     availability: "archive",
     plate: P("car", "#E5E2DA", "#1E1E1E", "#C9A86A"),
+    officialImage: CDN + "6ad89bbc7b64ac044b3030d4_download.webp",
   },
   {
     slug: "hlm",
@@ -314,6 +322,7 @@ export const artworks: Artwork[] = [
     tags: ["papier-mâché", "early work", "architecture", "society"],
     availability: "archive",
     plate: P("papier", "#D9D0C3", "#8C7A62", "#3A2F25"),
+    officialImage: CDN + "6ada0d0891f68b46c6484f50_download.webp",
   },
   {
     slug: "the-scream",
@@ -330,6 +339,7 @@ export const artworks: Artwork[] = [
     tags: ["papier-mâché", "early work", "confinement", "single figure"],
     availability: "archive",
     plate: P("papier", "#D6CCBE", "#A08A6C", "#3A2F25"),
+    officialImage: CDN + "6ad89bbc7b64ac044b3030a7_download.webp",
   },
   {
     slug: "das-narrenschiff",
@@ -346,6 +356,7 @@ export const artworks: Artwork[] = [
     tags: ["papier-mâché", "allegory", "ensemble", "society"],
     availability: "archive",
     plate: P("papier", "#DAD1C2", "#6B5A45", "#2A221B"),
+    officialImage: CDN + "6ada0cf40b6e7f2e9424ac0c_download.webp",
   },
   {
     slug: "party-at-the-care-home",
@@ -362,6 +373,7 @@ export const artworks: Artwork[] = [
     tags: ["old age", "family relationships", "ensemble", "care"],
     availability: "archive",
     plate: P("care", "#E4E1DB", "#9AA3A0", "#702D32"),
+    officialImage: CDN + "6ad89bbf7b64ac044b303199_download.webp",
   },
   {
     slug: "still-life-in-red-socks",
@@ -378,6 +390,7 @@ export const artworks: Artwork[] = [
     tags: ["old age", "illness", "single figure", "care"],
     availability: "archive",
     plate: P("care", "#E2DFDA", "#D9D4CB", "#9E2B2F"),
+    officialImage: CDN + "6ad89bc07b64ac044b3031a9_download.webp",
   },
   {
     slug: "48-9-celsius",
@@ -394,6 +407,7 @@ export const artworks: Artwork[] = [
     tags: ["climate", "environment", "heat", "satire"],
     availability: "archive",
     plate: P("heat", "#EBD9C2", "#E0B04A", "#B4532A"),
+    officialImage: CDN + "6ad89bc07b64ac044b3030c8_download.webp",
   },
   {
     slug: "impassive",
@@ -410,6 +424,7 @@ export const artworks: Artwork[] = [
     tags: ["climate", "environment", "indifference", "satire", "single figure"],
     availability: "archive",
     plate: P("heat", "#E6DCCD", "#5E6B54", "#B4532A"),
+    officialImage: CDN + "6ad89bc07b64ac044b3031b8_download.webp",
   },
 ];
 

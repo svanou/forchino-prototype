@@ -227,7 +227,7 @@ export default function Page() {
           <div className="md:col-span-7 md:col-start-6">
             <p className="lede">An independent product exploration by Sylvain De Muynck. Entrepreneur, product builder and full-stack developer.</p>
             <p className="mt-6 text-[15px] leading-relaxed text-charcoal/80">
-              Built with Next.js, React, TypeScript, Tailwind CSS, Motion, Recharts and Zustand. Commerce logic sits behind a replaceable adapter so a Shopify Storefront API integration can replace the local mock. Artist information is limited to what forchino.com publishes; where it is not published, values are marked as demonstration data. Artwork imagery is replaced by original concept plates because image rights have not been cleared.
+              Built with Next.js, React, TypeScript, Tailwind CSS, Motion, Recharts and Zustand. Commerce logic sits behind a replaceable adapter so a Shopify Storefront API integration can replace the local mock. Artist information is limited to what forchino.com publishes; where it is not published, values are marked as demonstration data. Artwork photographs are the artist’s own, loaded directly from forchino.com and credited; they are not re-hosted here.
             </p>
             <div className="mt-8 flex flex-wrap gap-6 text-[14px]">
               <Link href="/" className="link">
