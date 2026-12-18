@@ -22,7 +22,10 @@ export function Nav() {
 
   useEffect(() => {
     let last = window.scrollY;
-    const onScroll = () => {
+    let max = document.documentElement.scrollHeight - window.innerHeight;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
       const y = window.scrollY;
       setScrolled(y > 40);
       // Quiet header: steps aside while reading down, returns on the way up.
@@ -30,12 +33,25 @@ export function Nav() {
         setHidden(y > last && y > 320);
         last = y;
       }
-      const max = document.documentElement.scrollHeight - window.innerHeight;
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     };
-    onScroll();
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    const onResize = () => {
+      max = document.documentElement.scrollHeight - window.innerHeight;
+    };
+    const ro = new ResizeObserver(onResize);
+    ro.observe(document.body);
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      ro.disconnect();
+    };
   }, []);
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
@@ -74,7 +90,7 @@ export function Nav() {
       </a>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          solid ? "border-b border-line/80 bg-ivory/85 backdrop-blur-md" : "border-b border-transparent"
+          solid ? "border-b border-line/80 bg-ivory/[0.97] md:bg-ivory/85 md:backdrop-blur-md" : "border-b border-transparent"
         } ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
         <span aria-hidden className="absolute bottom-[-1px] left-0 h-px origin-left bg-[#bf8f3a]" ref={bar} style={{ width: "100%", transform: "scaleX(0)" }} />

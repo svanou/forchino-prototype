@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { GolferExperience } from "@/components/luxe/GolferExperience";
+import dynamic from "next/dynamic";
+const GolferExperience = dynamic(() => import("@/components/luxe/GolferExperience").then((m) => m.GolferExperience), { ssr: false, loading: () => <div className="wrap mt-24 aspect-[16/9] animate-pulse bg-line/40" /> });
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";

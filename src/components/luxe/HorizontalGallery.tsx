@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useMedia } from "@/lib/hooks/useMedia";
 import { useT } from "@/lib/i18n";
 import { artworks } from "@/lib/data/artworks";
 import { seriesTitle } from "@/lib/data/series";
@@ -13,6 +14,7 @@ const SLUGS = ["the-golfer", "the-musicians", "nina", "pool-party", "the-golf-ca
 export function HorizontalGallery() {
   const { l } = useT();
   const reduce = useReducedMotion();
+  const desktop = useMedia("(min-width: 768px)");
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, [0, 1], ["0%", "-72%"]);
@@ -31,13 +33,16 @@ export function HorizontalGallery() {
             </div>
           </div>
         </div>
-        <motion.ul style={reduce ? undefined : { x }} className="no-scrollbar flex gap-6 overflow-x-auto px-[clamp(1.25rem,4vw,4rem)] pb-10 md:overflow-visible md:pb-0">
+        <motion.ul
+          style={reduce || !desktop ? undefined : { x }}
+          className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-px-[clamp(1.25rem,4vw,4rem)] px-[clamp(1.25rem,4vw,4rem)] pb-10 [-webkit-overflow-scrolling:touch] md:snap-none md:gap-6 md:overflow-visible md:pb-0"
+        >
           {items.map((a, i) => (
-            <li key={a.slug} className={`shrink-0 ${i % 3 === 1 ? "md:mt-16" : i % 3 === 2 ? "md:-mt-6" : ""}`}>
+            <li key={a.slug} className={`shrink-0 snap-start ${i % 3 === 1 ? "md:mt-16" : i % 3 === 2 ? "md:-mt-6" : ""}`}>
               <Link href={`/works/${a.slug}`} className="group block w-[70vw] sm:w-[40vw] md:w-[26vw]" data-cursor="view">
                 <div className="relative overflow-hidden bg-[#fbfaf7]" style={{ aspectRatio: "4/5" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={a.officialImage} alt={`${a.title}, by Guillermo Forchino`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.6s] ease-[var(--ease-gallery)] group-hover:scale-[1.04]" />
+                  <img src={a.officialImage} alt={`${a.title}, by Guillermo Forchino`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.6s] ease-[var(--ease-gallery)] group-hover:scale-[1.04]" />
                 </div>
                 <div className="mt-3 flex items-baseline justify-between gap-4">
                   <p className="display text-[1.6rem] leading-tight">{a.title}</p>

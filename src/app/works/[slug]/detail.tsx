@@ -18,7 +18,8 @@ import { EnquiryDialog, type EnquiryKind } from "@/components/commerce/EnquiryDi
 import { RELEASE_PATH } from "@/lib/demo";
 import { imageMode } from "@/components/art/ArtworkImage";
 import { Listen } from "@/components/luxe/Listen";
-import { GolferExperience } from "@/components/luxe/GolferExperience";
+import dynamic from "next/dynamic";
+const GolferExperience = dynamic(() => import("@/components/luxe/GolferExperience").then((m) => m.GolferExperience), { ssr: false, loading: () => <div className="wrap mt-24 aspect-[16/9] animate-pulse bg-line/40" /> });
 import { ScaleView } from "@/components/luxe/ScaleView";
 import { Sheet } from "@/components/ui/Dialog";
 import { Loupe } from "@/components/luxe/Loupe";

@@ -12,6 +12,8 @@ export function SmoothScroll() {
     if (off) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (navigator.webdriver) return;
+    // Phones and tablets keep native momentum scrolling: smoother than any emulation.
+    if (window.matchMedia("(pointer: coarse)").matches || !window.matchMedia("(hover: hover)").matches) return;
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -80 } });
     let raf = 0;
     const loop = (t: number) => {

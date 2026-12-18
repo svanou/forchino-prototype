@@ -83,6 +83,7 @@ export function ArtworkImage({
           className="art-photo absolute inset-0 h-full w-full object-cover"
           style={PHOTO_CROP[crop]}
           loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           onError={() => setFailed(true)}
         />
