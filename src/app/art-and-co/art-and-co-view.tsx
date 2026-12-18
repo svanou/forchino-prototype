@@ -18,11 +18,64 @@ type L = { en: string; fr: string };
 
 function Eyebrow({ n, children, light = false }: { n: string; children: React.ReactNode; light?: boolean }) {
   return (
-    <p className={`flex items-center gap-3 text-[12px] tracking-[0.18em] uppercase ${light ? "text-ivory/50" : "text-muted"}`}>
-      <span className="tabular-nums">{n}</span>
-      <span className={`h-px w-10 ${light ? "bg-ivory/25" : "bg-line"}`} />
+    <p className={`flex items-center gap-4 text-[11px] tracking-[0.22em] uppercase ${light ? "text-ivory/55" : "text-muted"}`}>
+      <span className="display-italic shrink-0 whitespace-nowrap text-[1.35rem] normal-case tracking-normal" style={{ color: light ? "#d8b87a" : "#927656" }}>N° {n}</span>
+      <motion.span
+        className="h-px w-14 shrink-0 origin-left"
+        style={{ background: light ? "rgba(216,184,122,0.5)" : "rgba(146,118,86,0.5)" }}
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease }}
+      />
       {children}
     </p>
+  );
+}
+
+/* ---------- Maison seal: slowly turning circular inscription ---------- */
+function Seal({ text, size = 132, light = true }: { text: string; size?: number; light?: boolean }) {
+  const id = "seal-" + text.length;
+  return (
+    <motion.svg
+      viewBox="0 0 100 100"
+      width={size}
+      height={size}
+      aria-hidden
+      animate={{ rotate: 360 }}
+      transition={{ duration: 40, ease: "linear", repeat: Infinity }}
+      className="motion-reduce:!transform-none"
+    >
+      <defs>
+        <path id={id} d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+      </defs>
+      <circle cx="50" cy="50" r="47" fill="none" stroke={GOLD} strokeOpacity=".5" strokeWidth=".4" />
+      <circle cx="50" cy="50" r="29" fill="none" stroke={GOLD} strokeOpacity=".35" strokeWidth=".4" />
+      <text fontSize="7.4" letterSpacing="2.6" fill={light ? "rgba(244,241,234,0.75)" : "rgba(25,25,24,0.7)"} style={{ textTransform: "uppercase" }}>
+        <textPath href={`#${id}`}>{text}</textPath>
+      </text>
+      <text x="50" y="57" textAnchor="middle" fontSize="20" fontStyle="italic" fontFamily="var(--font-cormorant), Georgia, serif" fill={GOLD}>
+        &amp;
+      </text>
+    </motion.svg>
+  );
+}
+
+function Letters({ text, delay = 0, className = "", style }: { text: string; delay?: number; className?: string; style?: React.CSSProperties }) {
+  return (
+    <span className={`inline-block overflow-hidden pb-[0.06em] align-bottom ${className}`} style={style}>
+      {text.split("").map((c, i) => (
+        <motion.span
+          key={i}
+          className="inline-block"
+          initial={{ y: "110%", rotate: 6 }}
+          animate={{ y: 0, rotate: 0 }}
+          transition={{ duration: 1.4, delay: delay + i * 0.07, ease }}
+        >
+          {c}
+        </motion.span>
+      ))}
+    </span>
   );
 }
 
@@ -167,8 +220,9 @@ function ModelSwitch() {
           [false, l({ en: "Through intermediaries", fr: "Par intermédiaires" })],
           [true, l({ en: "With Art&Co", fr: "Avec Art&Co" })],
         ].map(([v, lab]) => (
-          <button key={String(v)} role="tab" aria-selected={after === v} onClick={() => setAfter(Boolean(v))} className={`flex-1 px-4 py-2 transition-colors ${after === v ? "bg-ivory text-charcoal" : "text-ivory/70"}`}>
-            {lab as string}
+          <button key={String(v)} role="tab" aria-selected={after === v} onClick={() => setAfter(Boolean(v))} className={`relative flex-1 px-4 py-2.5 text-[12px] uppercase tracking-[0.14em] transition-colors duration-500 ${after === v ? "text-charcoal" : "text-ivory/70 hover:text-ivory"}`}>
+            {after === v && <motion.span layoutId="model-tab" className="absolute inset-0 -z-0 bg-ivory" transition={{ duration: 0.6, ease }} />}
+            <span className="relative">{lab as string}</span>
           </button>
         ))}
       </div>
@@ -199,9 +253,21 @@ function ModelSwitch() {
             const t = (g / 3) * Math.PI * 2 + 0.5;
             return <motion.line key={g} initial={false} x1="50" y1="50" x2={50 + Math.cos(t) * 18} y2={50 + Math.sin(t) * 18} stroke="rgba(244,241,234,0.3)" strokeWidth="0.6" />;
           })}
+        {after &&
+          ring.map((p, i) => (
+            <motion.circle
+              key={"pulse" + i}
+              r="0.9"
+              fill="#F3D9A4"
+              initial={{ cx: 50, cy: 50, opacity: 0 }}
+              animate={{ cx: [50, p.x], cy: [50, p.y], opacity: [0, 1, 0] }}
+              transition={{ duration: 2.4, delay: 0.9 + i * 0.18, repeat: Infinity, repeatDelay: 1.2, ease: "easeInOut" }}
+            />
+          ))}
         {ring.map((p, i) => (
           <circle key={i} cx={p.x} cy={p.y} r="3" fill="rgba(244,241,234,0.85)" />
         ))}
+        {after && <motion.circle cx="50" cy="50" fill="none" stroke={GOLD} strokeWidth="0.4" initial={{ r: 7, opacity: 0.8 }} animate={{ r: 16, opacity: 0 }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }} />}
         <circle cx="50" cy="50" r="7" fill={GOLD} />
         <text x="50" y="66" textAnchor="middle" fontSize="3.6" fill="rgba(244,241,234,0.7)">{l({ en: "artist", fr: "artiste" })}</text>
         {nodes.length === 0 && <text x="50" y="96" textAnchor="middle" fontSize="3.2" fill="rgba(244,241,234,0.5)">{l({ en: "galleries in between", fr: "des galeries entre les deux" })}</text>}
@@ -239,7 +305,18 @@ export function ArtAndCoView() {
       </header>
 
       {/* Hero */}
-      <section ref={hero} className="relative isolate overflow-hidden text-ivory" style={{ background: N }}>
+      <section
+        ref={hero}
+        className="relative isolate overflow-hidden text-ivory"
+        style={{ background: N }}
+        onPointerMove={(e) => {
+          if (reduce || e.pointerType !== "mouse") return;
+          const r = e.currentTarget.getBoundingClientRect();
+          e.currentTarget.style.setProperty("--lx", `${e.clientX - r.left}px`);
+          e.currentTarget.style.setProperty("--ly", `${e.clientY - r.top}px`);
+        }}
+      >
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-[5]" style={{ background: "radial-gradient(520px circle at var(--lx, 70%) var(--ly, 30%), rgba(191,143,58,0.18), transparent 65%)" }} />
         <motion.div className="absolute inset-0 -z-10 opacity-35" style={reduce ? undefined : { scale: imgScale }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={photos.gallery} alt="" className="h-full w-full object-cover grayscale" />
@@ -250,11 +327,16 @@ export function ArtAndCoView() {
             <motion.p className="text-[12px] tracking-[0.3em] text-ivory/55 uppercase" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.2 }}>
               {l({ en: "For artists", fr: "Pour les artistes" })}
             </motion.p>
-            <h1 className="display mt-6 overflow-hidden text-[clamp(5rem,19vw,18rem)] leading-[0.8]">
-              <motion.span className="inline-block" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 1.3, ease }}>Art</motion.span>
-              <motion.span className="display-italic inline-block" style={{ color: GOLD }} initial={{ y: "100%", rotate: -8 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 1.3, delay: 0.12, ease }}>&amp;</motion.span>
-              <motion.span className="inline-block" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 1.3, delay: 0.24, ease }}>Co</motion.span>
-            </h1>
+            <div className="mt-6 flex items-end justify-between gap-8">
+              <h1 className="display text-[clamp(5rem,19vw,18rem)] leading-[0.8]" aria-label="Art&Co">
+                <Letters text="Art" />
+                <Letters text="&" delay={0.25} className="display-italic" style={{ color: GOLD }} />
+                <Letters text="Co" delay={0.4} />
+              </h1>
+              <motion.div className="mb-4 hidden shrink-0 md:block" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.6, delay: 0.9, ease }}>
+                <Seal text={l({ en: "For artists · For collectors · Paris · ", fr: "Pour les artistes · Pour les collectionneurs · Paris · " })} />
+              </motion.div>
+            </div>
           </motion.div>
           <motion.div className="grid gap-10 md:grid-cols-12 md:items-end" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.7, ease }}>
             <p className="display text-[clamp(2.2rem,4.4vw,3.8rem)] leading-[1.02] md:col-span-7">
@@ -263,7 +345,10 @@ export function ArtAndCoView() {
             <div className="md:col-span-4 md:col-start-9">
               <p className="text-[15px] leading-relaxed text-ivory/75">{l(a.mission)}</p>
               <a href="#why" className="mt-6 inline-flex items-center gap-3 text-[13px] text-ivory/70 hover:text-ivory">
-                <span className="h-8 w-px animate-pulse bg-ivory/40" /> {l({ en: "Why work with Art&Co", fr: "Pourquoi travailler avec Art&Co" })}
+                <span className="relative block h-10 w-px overflow-hidden bg-ivory/20">
+                  <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2.4s_cubic-bezier(0.65,0,0.35,1)_infinite]" style={{ background: GOLD }} />
+                </span>{" "}
+                {l({ en: "Why work with Art&Co", fr: "Pourquoi travailler avec Art&Co" })}
               </a>
             </div>
           </motion.div>
@@ -271,13 +356,16 @@ export function ArtAndCoView() {
       </section>
 
       {/* Marquee of the six promises */}
-      <div className="overflow-hidden border-b border-line bg-paper py-5" aria-hidden>
-        <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-14 whitespace-nowrap">
+      <div className="group overflow-hidden border-b border-line bg-paper py-7" aria-hidden>
+        <div className="flex w-max animate-[marquee_60s_linear_infinite] gap-14 whitespace-nowrap group-hover:[animation-play-state:paused]">
           {[0, 1].map((k) => (
             <div key={k} className="flex gap-14">
               {PROMISES.map((p) => (
-                <span key={p.at + k} className="display-italic text-[2rem] text-charcoal/70">
-                  {l(p.promise)} <span className="not-italic" style={{ color: GOLD }}>·</span>
+                <span key={p.at + k} className="display-italic flex items-center gap-14 text-[2.4rem] text-charcoal/75">
+                  {l(p.promise)}
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
+                    <path d="M6 0 L12 6 L6 12 L0 6 Z" fill={GOLD} />
+                  </svg>
                 </span>
               ))}
             </div>
@@ -310,10 +398,13 @@ export function ArtAndCoView() {
                   onClick={() => setActive(i)}
                   onMouseEnter={() => setActive(i)}
                   aria-pressed={active === i}
-                  className="group flex w-full items-baseline gap-5 border-t border-line py-5 text-left"
+                  className="group relative flex w-full items-baseline gap-5 border-t border-line py-5 text-left"
                 >
-                  <span className="w-6 text-[12px] tabular-nums text-muted">0{i + 1}</span>
-                  <span className={`display flex-1 text-[clamp(1.7rem,3vw,2.5rem)] leading-tight transition-colors duration-500 ${active === i ? "text-charcoal" : "text-charcoal/35"}`}>{l(p.promise)}</span>
+                  {active === i && <motion.span layoutId="promise-line" className="absolute left-0 top-[-1px] h-px w-full" style={{ background: GOLD }} transition={{ duration: 0.6, ease }} />}
+                  <span className={`display-italic w-8 text-[1.3rem] transition-colors duration-500 ${active === i ? "" : "text-muted"}`} style={active === i ? { color: "#927656" } : undefined}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className={`display flex-1 text-[clamp(1.7rem,3vw,2.5rem)] leading-tight transition-[color,transform] duration-500 ease-[var(--ease-gallery)] ${active === i ? "translate-x-2 text-charcoal" : "text-charcoal/35 group-hover:text-charcoal/60"}`}>{l(p.promise)}</span>
                   <span className="text-[11px] tabular-nums text-muted">≈ {p.at}</span>
                 </button>
               </li>
@@ -321,7 +412,13 @@ export function ArtAndCoView() {
           </ol>
           <div className="lg:sticky lg:top-24 lg:col-span-5 lg:col-start-8 lg:self-start">
             <AnimatePresence mode="wait">
-              <motion.div key={active} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.5, ease }} className="p-8 text-ivory md:p-10" style={{ background: N }}>
+              <motion.div key={active} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.5, ease }} className="relative p-8 text-ivory md:p-10" style={{ background: N }}>
+                {["left-3 top-3 border-l border-t", "right-3 top-3 border-r border-t", "bottom-3 left-3 border-b border-l", "bottom-3 right-3 border-b border-r"].map((c) => (
+                  <span key={c} aria-hidden className={`absolute h-5 w-5 ${c}`} style={{ borderColor: "rgba(191,143,58,0.6)" }} />
+                ))}
+                <p className="display-italic absolute right-8 top-6 text-[3.6rem] leading-none md:right-10" style={{ color: "rgba(191,143,58,0.35)" }} aria-hidden>
+                  {String(active + 1).padStart(2, "0")}
+                </p>
                 <div className="h-36 text-ivory">
                   <P.Diagram />
                 </div>
@@ -366,11 +463,18 @@ export function ArtAndCoView() {
       <section className="wrap py-28 md:py-40">
         <div className="grid items-center gap-14 md:grid-cols-12">
           <Reveal className="md:col-span-5">
-            <div className="relative overflow-hidden bg-line" style={{ aspectRatio: "4/5" }}>
+            <motion.div
+              className="relative overflow-hidden bg-line"
+              style={{ aspectRatio: "4/5" }}
+              initial={reduce ? false : { clipPath: "inset(18% 12% 18% 12%)" }}
+              whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+              viewport={{ once: true, margin: "-10% 0px" }}
+              transition={{ duration: 1.6, ease }}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={a.founder.photo} alt={`${a.founder.name}, founder`} className="absolute inset-0 h-full w-full object-cover grayscale" loading="lazy" />
-              <span className="absolute bottom-2 left-2 bg-paper/80 px-1.5 py-0.5 text-[10px] text-muted">© THMG · thehonourablemerchantsgroup.com</span>
-            </div>
+              <span className="absolute bottom-2 left-2 bg-paper/80 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.14em] text-muted">© THMG · thehonourablemerchantsgroup.com</span>
+            </motion.div>
           </Reveal>
           <div className="md:col-span-6 md:col-start-7">
             <Eyebrow n="03">{l({ en: "The founder", fr: "Le fondateur" })}</Eyebrow>
@@ -382,9 +486,10 @@ export function ArtAndCoView() {
                 fr: "Collectionneur lui-même, il apporte à l’art les codes d’une maison : une rareté choisie, un lien durable avec chaque client, et un patrimoine documenté et transmis.",
               })}
             </p>
-            <a href={a.interview.url} target="_blank" rel="noreferrer" className="group mt-10 flex items-center gap-5 border border-line p-5 transition-colors hover:border-charcoal">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-ivory transition-transform group-hover:scale-105" style={{ background: N }}>
-                <Play size={18} strokeWidth={1.5} />
+            <a href={a.interview.url} target="_blank" rel="noreferrer" className="group mt-10 flex items-center gap-6 border border-line p-6 transition-colors duration-500 hover:border-[#BF8F3A] hover:bg-paper">
+              <span className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-ivory transition-transform duration-700 ease-[var(--ease-gallery)] group-hover:scale-110" style={{ background: N }}>
+                <span aria-hidden className="absolute -inset-1.5 animate-[spin_14s_linear_infinite] rounded-full border border-dashed motion-reduce:animate-none" style={{ borderColor: "rgba(191,143,58,0.6)" }} />
+                <Play size={18} strokeWidth={1.5} className="translate-x-[1px]" />
               </span>
               <span>
                 <span className="display block text-[1.5rem] leading-tight">Art &amp; Marché · B SMART</span>
@@ -412,13 +517,20 @@ export function ArtAndCoView() {
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-ivory md:p-8">
                       <p className="display text-[clamp(2.2rem,4vw,3.4rem)] leading-none">{x.name}</p>
                       <p className="mt-2 text-[13px] text-ivory/75">{l(x.discipline)}</p>
+                      <span className="mt-4 flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-ivory/80">
+                        <span className="block h-px w-8 transition-[width] duration-700 ease-[var(--ease-gallery)] group-hover:w-20" style={{ background: GOLD }} />
+                        {l({ en: "Visit the concept site", fr: "Voir le site concept" })}
+                      </span>
                     </div>
                   </div>
                   <p className="caption mt-3 max-w-xl">{l(x.status)}</p>
                 </Link>
               </li>
             ))}
-            <li className="flex flex-col justify-end border border-dashed border-line p-8 md:col-span-5" style={{ minHeight: 320 }}>
+            <li className="relative flex flex-col justify-end overflow-hidden border border-line p-8 md:col-span-5" style={{ minHeight: 320 }}>
+              <div className="absolute right-6 top-6 opacity-80">
+                <Seal light={false} size={110} text={l({ en: "Confidential · Coming soon · ", fr: "Confidentiel · Bientôt · " })} />
+              </div>
               <p className="display-italic text-[2.4rem] text-muted">{l({ en: "Next artist", fr: "Prochain artiste" })}</p>
               <p className="mt-3 text-[14px] leading-relaxed text-muted">
                 {l({ en: "Not public yet. Art&Co’s first online launch concerns an internationally renowned artist whose name remains confidential.", fr: "Pas encore public. Le premier lancement en ligne d’Art&Co concerne un artiste de renommée internationale dont le nom reste confidentiel." })}
@@ -430,9 +542,16 @@ export function ArtAndCoView() {
 
       <footer className="text-ivory/60" style={{ background: N }}>
         <div className="wrap py-20">
-          <p className="display text-[clamp(3.4rem,10vw,9rem)] leading-none text-ivory">
-            Art<span className="display-italic" style={{ color: GOLD }}>&amp;</span>Co
-          </p>
+          <motion.p
+            className="display select-none text-center text-[clamp(5rem,24vw,24rem)] leading-[0.8] tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgba(244,241,234,0.35)]"
+            initial={reduce ? false : { opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.6, ease }}
+            aria-label="Art&Co"
+          >
+            Art<span className="display-italic [-webkit-text-stroke:0]" style={{ color: GOLD }}>&amp;</span>Co
+          </motion.p>
           <div className="mt-10 flex flex-col gap-6 border-t border-ivory/10 pt-6 text-[13px] md:flex-row md:items-center md:justify-between">
             <a href={a.interview.url} target="_blank" rel="noreferrer" className="link-reveal inline-flex items-center gap-1 text-ivory/80">
               {l({ en: "Source: Art & Marché, B SMART, 3 November 2026", fr: "Source : Art & Marché, B SMART, 3 novembre 2026" })} <ArrowUpRight size={14} strokeWidth={1.25} />
