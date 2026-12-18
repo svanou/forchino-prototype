@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { X, ZoomIn } from "lucide-react";
+import { Ruler, X, ZoomIn } from "lucide-react";
 import { artworkBySlug, artworks } from "@/lib/data/artworks";
 import { editionsFor, offerForEdition, studioEdition } from "@/lib/data/catalogue";
 import { seriesBySlug } from "@/lib/data/series";
@@ -17,6 +17,9 @@ import { Price } from "@/components/ui/Price";
 import { EnquiryDialog, type EnquiryKind } from "@/components/commerce/EnquiryDialog";
 import { RELEASE_PATH } from "@/lib/demo";
 import { imageMode } from "@/components/art/ArtworkImage";
+import { Listen } from "@/components/luxe/Listen";
+import { ScaleView } from "@/components/luxe/ScaleView";
+import { Sheet } from "@/components/ui/Dialog";
 
 export function ArtworkDetail({ slug }: { slug: string }) {
   const a = artworkBySlug(slug)!;
@@ -24,6 +27,7 @@ export function ArtworkDetail({ slug }: { slug: string }) {
   const s = seriesBySlug(a.series)!;
   const [view, setView] = useState<PlateCrop>("full");
   const [zoom, setZoom] = useState(false);
+  const [scaleOpen, setScaleOpen] = useState(false);
   const [enquiry, setEnquiry] = useState<{ kind: EnquiryKind; price?: number; edition?: string } | null>(null);
 
   useEffect(() => {
@@ -108,6 +112,17 @@ export function ArtworkDetail({ slug }: { slug: string }) {
 
             <p className="mt-8 text-[1.0625rem] leading-relaxed text-charcoal/85">{l(a.context)}</p>
             <p className="caption mt-2">{l({ en: "Editorial context written for this prototype from published facts.", fr: "Contexte éditorial rédigé pour ce prototype à partir de faits publiés." })}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-6">
+              <Listen text={`${a.title}. ${l(a.context)}`} />
+              {dims && (
+                <button className="inline-flex items-center gap-2 text-[13px]" onClick={() => setScaleOpen(true)}>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-current/30">
+                    <Ruler size={13} strokeWidth={1.5} />
+                  </span>
+                  {l({ en: "See it to scale", fr: "Voir à l’échelle" })}
+                </button>
+              )}
+            </div>
 
             <section className="mt-12" aria-labelledby="acq">
               <h2 id="acq" className="display text-[1.9rem]">
@@ -233,6 +248,11 @@ export function ArtworkDetail({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {dims && (
+        <Sheet open={scaleOpen} onClose={() => setScaleOpen(false)} title={l({ en: "To scale", fr: "À l’échelle" })} wide>
+          <ScaleView photo={imageMode === "official" ? a.officialImage : undefined} title={a.title} dims={dims as [number, number, number]} />
+        </Sheet>
+      )}
       {zoom && <ZoomViewer onClose={() => setZoom(false)} plate={a.plate} title={a.title} photo={imageMode === "official" ? a.officialImage : undefined} />}
       {enquiry && <EnquiryDialog key={enquiry.kind + (enquiry.edition ?? "")} artwork={a} open={!!enquiry} onClose={() => setEnquiry(null)} kind={enquiry.kind} priceEUR={enquiry.price} editionLabel={enquiry.edition} />}
     </div>

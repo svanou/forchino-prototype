@@ -96,3 +96,26 @@ export const artandco = {
     },
   ],
 };
+
+/** Prices read on each public shop page of forchino.com on 18 December 2026 (Sylvain's audit). */
+export const observedPrices = [
+  { title: "Pool Party", material: "resin" as const, price: 11500 },
+  { title: "Nina", material: "resin" as const, price: 12500 },
+  { title: "The Musicians", material: "resin" as const, price: 12500 },
+  { title: "Enzo II", material: "resin" as const, price: 12500 },
+  { title: "Eli", material: "resin" as const, price: 12500 },
+  { title: "The Putter", material: "bronze" as const, price: 18500 },
+  { title: "The Golfer", material: "bronze" as const, price: 19500 },
+  { title: "The Golf Cart", material: "bronze" as const, price: 38500 },
+  { title: "Enzo II Bronze", material: "bronze" as const, price: 39500 },
+];
+
+/** Classes of the international "Guillermo Forchino" trademark (WIPO 1949555, UK IPO journal 2026/049). */
+export const trademarkClasses = [
+  { n: 16, label: { en: "Prints, books, catalogues, posters, photographs", fr: "Reproductions, livres, catalogues, affiches, photographies" } },
+  { n: 20, label: { en: "Sculptures and figurines in resin and other materials", fr: "Sculptures et figurines en résine et autres matériaux" } },
+  { n: 21, label: { en: "Ceramics, porcelain, glass, decorative objects", fr: "Céramiques, porcelaine, verre, objets décoratifs" } },
+  { n: 35, label: { en: "Retail and online sale of works, sculptures and objects", fr: "Vente au détail et en ligne d’œuvres, sculptures et objets" }, key: true },
+  { n: 41, label: { en: "Exhibitions, publishing, films, documentaries", fr: "Expositions, édition, films, documentaires" } },
+  { n: 45, label: { en: "Copyright, licensing and IP management", fr: "Droits d’auteur, licences et propriété intellectuelle" } },
+];

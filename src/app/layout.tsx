@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/site/Providers";
+import { SmoothScroll } from "@/components/luxe/SmoothScroll";
+import { Intro } from "@/components/luxe/Intro";
+import { Cursor } from "@/components/luxe/Cursor";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { PresentationPanel } from "@/components/demo/PresentationPanel";
@@ -39,6 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}>
       <body className="min-h-dvh">
         <Providers>
+          <SmoothScroll />
+          <Intro />
+          <Cursor />
           <Nav />
           <main id="main">{children}</main>
           <Footer />

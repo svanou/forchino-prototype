@@ -43,7 +43,7 @@ export function SaveButton({ slug, title, className = "" }: { slug: string; titl
 export function ArtworkCard({ a, ratio = "4/5", size = "md", index = 0 }: { a: Artwork; ratio?: string; size?: "sm" | "md" | "lg"; index?: number }) {
   return (
     <article className="group relative">
-      <Link href={`/works/${a.slug}`} className="block">
+      <Link href={`/works/${a.slug}`} className="block" data-cursor="view">
         <div className="overflow-hidden">
           <div className="transition-transform duration-[1.4s] ease-[var(--ease-gallery)] group-hover:scale-[1.03]">
             <ArtworkImage plate={a.plate} title={a.title} officialImage={a.officialImage} ratio={ratio} seed={index} label={size !== "sm"} />

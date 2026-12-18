@@ -23,8 +23,8 @@ export const artworks: Artwork[] = [
     title: "The Golfer",
     series: "comoedia-mundi",
     year: v(2026),
-    materials: v(["Resin", "Hand-painted"], "demo"),
-    dimensionsCm: v([52, 30, 26], "demo"),
+    materials: v(["Bronze"]),
+    dimensionsCm: v([38, 26, 18]),
     context: {
       en: "A single figure, a single swing, a lifetime of conviction. Golf recurs across Comœdia Mundi as a stage for ambition, ritual and gentle self-importance.",
       fr: "Une figure, un swing, une conviction de toute une vie. Le golf revient souvent dans Comœdia Mundi comme scène de l’ambition, du rituel et d’une douce suffisance.",
@@ -40,8 +40,8 @@ export const artworks: Artwork[] = [
     title: "The Golf Cart",
     series: "comoedia-mundi",
     year: v(2026),
-    materials: v(["Resin", "Metal", "Hand-painted"], "demo"),
-    dimensionsCm: v([48, 70, 38], "demo"),
+    materials: v(["Bronze"]),
+    dimensionsCm: v([34.5, 28.5, 39]),
     context: {
       en: "The clubhouse comes to the fairway. A larger ensemble in which the vehicle becomes a character in its own right, as so often in the series.",
       fr: "Le club-house s’invite sur le fairway. Un ensemble plus ample où le véhicule devient un personnage à part entière, comme souvent dans la série.",
@@ -57,8 +57,8 @@ export const artworks: Artwork[] = [
     title: "The Putter",
     series: "comoedia-mundi",
     year: v(2026),
-    materials: v(["Resin", "Hand-painted"], "demo"),
-    dimensionsCm: v([44, 28, 24], "demo"),
+    materials: v(["Bronze"]),
+    dimensionsCm: v([41, 24, 18]),
     context: {
       en: "Everything rests on a few centimetres of grass. Concentration rendered as comedy, and comedy as tenderness.",
       fr: "Tout se joue sur quelques centimètres de gazon. La concentration devenue comédie, et la comédie tendresse.",
@@ -74,8 +74,8 @@ export const artworks: Artwork[] = [
     title: "Enzo II Bronze",
     series: "comoedia-mundi",
     year: v(2025),
-    materials: v(["Bronze", "Patina"]),
-    dimensionsCm: v([46, 26, 24], "demo"),
+    materials: v(["Bronze"]),
+    dimensionsCm: v([20, 29, 54]),
     context: {
       en: "The character of Enzo II, translated into bronze. A recent turn in the practice, where the painted humour of resin meets the weight and permanence of metal.",
       fr: "Le personnage d’Enzo II, traduit en bronze. Un tournant récent de la pratique, où l’humour peint de la résine rencontre le poids et la permanence du métal.",
@@ -92,7 +92,7 @@ export const artworks: Artwork[] = [
     series: "comoedia-mundi",
     year: v(2024),
     materials: v(["Resin", "Hand-painted"], "demo"),
-    dimensionsCm: v([46, 26, 24], "demo"),
+    dimensionsCm: v([20.5, 30, 55]),
     context: {
       en: "A portrait figure, small in years and large in presence. Enzo II exists in painted resin and, since 2025, in bronze.",
       fr: "Une figure-portrait, jeune d’âge et grande de présence. Enzo II existe en résine peinte et, depuis 2025, en bronze.",
@@ -109,7 +109,7 @@ export const artworks: Artwork[] = [
     series: "comoedia-mundi",
     year: v(2026),
     materials: v(["Resin", "Hand-painted"], "demo"),
-    dimensionsCm: v([42, 24, 22], "demo"),
+    dimensionsCm: v([20.5, 34.5, 61.5]),
     context: {
       en: "A portrait figure with the poise of someone who knows she is being looked at. Part of a recent group of named, intimate characters.",
       fr: "Une figure-portrait, avec l’aplomb de qui se sait regardée. Elle appartient à un groupe récent de personnages nommés et intimes.",
@@ -126,7 +126,7 @@ export const artworks: Artwork[] = [
     series: "comoedia-mundi",
     year: v(2026),
     materials: v(["Resin", "Hand-painted"], "demo"),
-    dimensionsCm: v([40, 24, 22], "demo"),
+    dimensionsCm: v([20.5, 32.5, 70]),
     context: {
       en: "Another of the named portraits: small, direct and quietly mischievous.",
       fr: "Un autre des portraits nommés : petit, direct et discrètement espiègle.",
@@ -143,7 +143,7 @@ export const artworks: Artwork[] = [
     series: "comoedia-mundi",
     year: v(2025),
     materials: v(["Resin", "Hand-painted"], "demo"),
-    dimensionsCm: v([30, 40, 34], "demo"),
+    dimensionsCm: v([27, 29, 51]),
     context: {
       en: "Leisure as a full-time occupation. A summer scene in which the comedy lies in the details: the float, the posture, the absolute absence of urgency.",
       fr: "Le loisir comme occupation à plein temps. Une scène d’été où la comédie tient aux détails : la bouée, la posture, l’absence absolue d’urgence.",
@@ -160,7 +160,7 @@ export const artworks: Artwork[] = [
     series: "comoedia-mundi",
     year: v(2025),
     materials: v(["Resin", "Hand-painted"], "demo"),
-    dimensionsCm: v([44, 46, 28], "demo"),
+    dimensionsCm: v([31, 33, 68]),
     context: {
       en: "An ensemble piece: two players, one tune, several opinions about the tempo. Music runs through the archive, from The Guitar Player to The Saxophone Player.",
       fr: "Une pièce d’ensemble : deux musiciens, un air, plusieurs avis sur le tempo. La musique traverse les archives, de The Guitar Player à The Saxophone Player.",

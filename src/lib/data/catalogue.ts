@@ -12,9 +12,9 @@ const fineArt: { slug: string; price: number; material: string; run: number; rem
   { slug: "the-musicians", price: 12500, material: "Painted resin", run: 8, remaining: 1 },
   { slug: "enzo-ii", price: 12500, material: "Painted resin", run: 8, remaining: 2 },
   { slug: "eli", price: 12500, material: "Painted resin", run: 8, remaining: 4 },
-  { slug: "the-putter", price: 18500, material: "Painted resin", run: 8, remaining: 3 },
-  { slug: "the-golfer", price: 19500, material: "Painted resin", run: 8, remaining: 2 },
-  { slug: "the-golf-cart", price: 38500, material: "Painted resin and metal", run: 8, remaining: 1 },
+  { slug: "the-putter", price: 18500, material: "Bronze", run: 8, remaining: 3 },
+  { slug: "the-golfer", price: 19500, material: "Bronze", run: 8, remaining: 2 },
+  { slug: "the-golf-cart", price: 38500, material: "Bronze", run: 8, remaining: 1 },
   { slug: "enzo-ii-bronze", price: 39500, material: "Bronze, patina", run: 8, remaining: 2 },
 ];
 

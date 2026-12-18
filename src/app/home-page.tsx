@@ -1,6 +1,7 @@
 "use client";
 
 import { photos } from "@/lib/data/photos";
+import { HorizontalGallery } from "@/components/luxe/HorizontalGallery";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
@@ -354,6 +355,7 @@ export function HomePage() {
       <Hero />
       <ArtistChapter />
       <WorksChapter />
+      <HorizontalGallery />
       <ReleaseChapter />
       <WorkshopChapter />
       <LegacyChapter />
