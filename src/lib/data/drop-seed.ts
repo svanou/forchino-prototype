@@ -3,7 +3,7 @@ import { allocate, mulberry32 } from "../rng";
 import { studioEdition } from "./catalogue";
 
 /**
- * Simulated launch data for "The Golfer — Studio Edition No. 01".
+ * Simulated launch data for "The Golfer, Studio Edition No. 01".
  * Everything here is fictional and deterministic, so every metric on the
  * Studio dashboard can be recomputed and cross-checked from the same orders.
  */

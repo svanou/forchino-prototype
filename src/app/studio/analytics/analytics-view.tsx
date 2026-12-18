@@ -14,7 +14,7 @@ const TAXONOMY: [string, string, string][] = [
   ["save_artwork", "Custom", "Desire signal for future offers"],
   ["register_interest", "Custom (generate_lead)", "Registration demand ahead of a drop"],
   ["join_waitlist", "Custom", "Unmet demand after sell-out"],
-  ["submit_enquiry", "GA4 generate_lead", "Fine-art enquiries — kept separate from purchases"],
+  ["submit_enquiry", "GA4 generate_lead", "Fine-art enquiries, kept separate from purchases"],
   ["add_to_cart", "GA4 recommended", "Reservation created"],
   ["begin_checkout", "GA4 recommended", "Checkout started"],
   ["add_shipping_info", "GA4 recommended", "Destination & delivery chosen"],

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Archive } from "./archive";
 
 export const metadata: Metadata = {
-  title: "Works — the archive",
+  title: "Works, the archive",
   description: "A digital archive of sculptures by Guillermo Forchino across five series. Independent prototype.",
 };
 

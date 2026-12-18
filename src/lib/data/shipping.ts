@@ -26,14 +26,14 @@ export const destinations: Destination[] = [
   { code: "NL", name: { en: "Netherlands", fr: "Pays-Bas" }, zone: "EU", supported: true, taxRate: 0.21, taxLabel: vat(0.21), postcode: /^\d{4} ?[A-Z]{2}$/i, postcodeHint: "1017 AB" },
   { code: "US", name: { en: "United States", fr: "États-Unis" }, zone: "WORLD", supported: true, taxRate: 0, taxLabel: { en: "Duties and sales tax may apply on delivery", fr: "Droits et taxes locales possibles à la livraison" }, postcode: /^\d{5}(-\d{4})?$/, postcodeHint: "10013" },
   { code: "JP", name: { en: "Japan", fr: "Japon" }, zone: "WORLD", supported: true, taxRate: 0.1, taxLabel: { en: "Import consumption tax 10% (estimate)", fr: "Taxe import 10 % (estimation)" }, postcode: /^\d{3}-?\d{4}$/, postcodeHint: "106-0032" },
-  { code: "AE", name: { en: "United Arab Emirates", fr: "Émirats arabes unis" }, zone: "WORLD", supported: true, taxRate: 0.05, taxLabel: { en: "Import VAT 5% (estimate)", fr: "TVA import 5 % (estimation)" }, postcode: /^.{0,10}$/, postcodeHint: "—" },
+  { code: "AE", name: { en: "United Arab Emirates", fr: "Émirats arabes unis" }, zone: "WORLD", supported: true, taxRate: 0.05, taxLabel: { en: "Import VAT 5% (estimate)", fr: "TVA import 5 % (estimation)" }, postcode: /^.{0,10}$/, postcodeHint: "-" },
   {
     code: "BR",
     name: { en: "Brazil", fr: "Brésil" },
     zone: "WORLD",
     supported: false,
     taxRate: 0,
-    taxLabel: { en: "—", fr: "—" },
+    taxLabel: { en: "-", fr: "-" },
     postcode: /^\d{5}-?\d{3}$/,
     postcodeHint: "01310-100",
     unsupportedReason: {

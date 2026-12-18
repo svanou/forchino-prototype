@@ -58,7 +58,7 @@ export const mockAdapter: CommerceAdapter = {
     if (mine) return { ok: true, reservation: mine };
     const alreadyBought = s.sessionOrders.some((o) => o.releaseSlug === releaseSlug && o.payment === "paid" && collectorId === "col-session");
     if (alreadyBought) return { ok: false, reason: "limit-reached" };
-    // "critical section" — single-threaded in the browser, transactional on a server.
+    // "critical section", single-threaded in the browser, transactional on a server.
     const inv = snapshot();
     if (inv.available <= 0) return { ok: false, reason: "sold-out" };
     const now = Date.now();

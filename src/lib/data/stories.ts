@@ -87,8 +87,8 @@ export const stories: Story[] = [
     plate: { motif: "papier", bg: "#D9D0C3", body: "#8C7A62", skin: "#C9B79C", accent: "#3A2F25", photo: photos.scream },
     body: [
       {
-        en: "Long before the sunlit comedies, there were the Desafinados — the ‘out of tune’. Inspired by visits to psychiatric hospitals in Rosario, these papier-mâché figures speak of confinement, isolation and institutional violence.",
-        fr: "Bien avant les comédies solaires, il y eut les Desafinados — les « désaccordés ». Inspirées de visites dans des hôpitaux psychiatriques de Rosario, ces figures en papier mâché parlent d’enfermement, d’isolement et de violence institutionnelle.",
+        en: "Long before the sunlit comedies, there were the Desafinados, the ‘out of tune’. Inspired by visits to psychiatric hospitals in Rosario, these papier-mâché figures speak of confinement, isolation and institutional violence.",
+        fr: "Bien avant les comédies solaires, il y eut les Desafinados, les « désaccordés ». Inspirées de visites dans des hôpitaux psychiatriques de Rosario, ces figures en papier mâché parlent d’enfermement, d’isolement et de violence institutionnelle.",
       },
       {
         en: "The humour of the later work is easier to read once you have met them. It is the same gaze: close, unsentimental, and on the side of the person being looked at.",

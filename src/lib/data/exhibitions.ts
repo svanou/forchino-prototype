@@ -81,7 +81,7 @@ export const exhibitions: Exhibition[] = [
     id: "desafinados-1985",
     title: "Desafinados",
     venue: "Group exhibition",
-    city: "—",
+    city: "-",
     year: "1985",
     kind: "group",
     source: "verified",

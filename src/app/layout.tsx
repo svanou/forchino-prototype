@@ -19,13 +19,13 @@ const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], dis
 
 export const metadata: Metadata = {
   title: {
-    default: "Guillermo Forchino — The extraordinary art of being human",
+    default: "Guillermo Forchino, The extraordinary art of being human",
     template: "%s · Guillermo Forchino",
   },
   description:
     "An independent concept exploration of a direct-to-collector digital home for the sculptor Guillermo Forchino. Not affiliated with the artist.",
   robots: { index: false, follow: false },
-  openGraph: { type: "website", siteName: "Guillermo Forchino — prototype" },
+  openGraph: { type: "website", siteName: "Guillermo Forchino, prototype" },
 };
 
 export const viewport: Viewport = {

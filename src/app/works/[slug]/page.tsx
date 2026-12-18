@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/works/[slug]">): 
   const { slug } = await params;
   const a = artworkBySlug(slug);
   if (!a) return {};
-  return { title: `${a.title} — ${seriesTitle(a.series)}`, description: a.context.en };
+  return { title: `${a.title}, ${seriesTitle(a.series)}`, description: a.context.en };
 }
 
 export default async function Page({ params }: PageProps<"/works/[slug]">) {

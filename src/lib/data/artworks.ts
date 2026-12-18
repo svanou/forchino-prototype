@@ -298,8 +298,8 @@ export const artworks: Artwork[] = [
     materials: v(["Resin", "Metal", "Hand-painted"], "demo"),
     dimensionsCm: v(null, "demo"),
     context: {
-      en: "Shown at the Paris retrospective. Vehicles — taxis, sidecars, fire engines, a Fiat 500 — are among the series’ most celebrated stages.",
-      fr: "Présentée lors de la rétrospective parisienne. Les véhicules — taxis, side-cars, camions de pompiers, une Fiat 500 — comptent parmi les scènes les plus célèbres de la série.",
+      en: "Shown at the Paris retrospective. Vehicles (taxis, sidecars, fire engines, a Fiat 500) are among the series’ most celebrated stages.",
+      fr: "Présentée lors de la rétrospective parisienne. Les véhicules (taxis, side-cars, camions de pompiers, une Fiat 500) comptent parmi les scènes les plus célèbres de la série.",
     },
     exhibitions: [{ exhibitionId: "noi-i-grotteschi-2026", source: "verified" }],
     tags: ["vehicle", "travel", "city", "ensemble", "resin"],

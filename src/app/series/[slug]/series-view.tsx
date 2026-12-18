@@ -57,7 +57,7 @@ export function SeriesView({ slug }: { slug: string }) {
             </div>
             <div className="flex justify-between py-3">
               <dt className="text-muted">{l({ en: "Works in the archive", fr: "Œuvres aux archives" })}</dt>
-              <dd>{s.approxWorks.source === "verified" ? `~${s.approxWorks.value}` : "—"}</dd>
+              <dd>{s.approxWorks.source === "verified" ? `~${s.approxWorks.value}` : "-"}</dd>
             </div>
             <div className="flex justify-between py-3">
               <dt className="text-muted">{l({ en: "In this selection", fr: "Dans cette sélection" })}</dt>

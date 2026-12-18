@@ -66,8 +66,8 @@ export function ReleaseView() {
 
   return (
     <div>
-      {/* 1 — Reveal */}
-      <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#E4DDCF]" aria-label="The Golfer — Studio Edition No. 01">
+      {/* 1. Reveal */}
+      <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#E4DDCF]" aria-label="The Golfer, Studio Edition No. 01">
         <motion.div
           className="absolute inset-0"
           initial={reduce ? false : { scale: 1.06, opacity: 0 }}
@@ -116,7 +116,7 @@ export function ReleaseView() {
         </div>
       </section>
 
-      {/* 2 — Story */}
+      {/* 2. Story */}
       <section className="wrap grid gap-10 py-28 md:grid-cols-12 md:py-40" aria-labelledby="story">
         <div className="md:col-span-4">
           <p className="eyebrow">{l({ en: "The story", fr: "L’histoire" })}</p>
@@ -159,7 +159,7 @@ export function ReleaseView() {
         ))}
       </section>
 
-      {/* 3 — Details */}
+      {/* 3. Details */}
       <section className="wrap py-28 md:py-40" aria-labelledby="details">
         <div className="grid gap-10 md:grid-cols-12">
           <h2 id="details" className="display text-[clamp(2.4rem,4.5vw,4rem)] md:col-span-4">
@@ -188,7 +188,7 @@ export function ReleaseView() {
         <p className="caption mt-8 md:text-right">{l({ en: "All commercial parameters are fictional demonstration values.", fr: "Tous les paramètres commerciaux sont des valeurs fictives de démonstration." })}</p>
       </section>
 
-      {/* 4 — Acquire */}
+      {/* 4. Acquire */}
       <section ref={acquireRef} id="acquire" className="scroll-mt-20 bg-charcoal py-24 text-ivory md:py-32" aria-labelledby="acq-title">
         <div className="wrap grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -234,7 +234,7 @@ export function ReleaseView() {
         </div>
       </section>
 
-      {/* 5 — After the release / timeline */}
+      {/* 5. After the release / timeline */}
       <section className="wrap py-28 md:py-36" aria-labelledby="history">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
@@ -269,7 +269,7 @@ export function ReleaseView() {
                   <span className={`display col-span-7 text-[1.5rem] ${active ? "" : "text-charcoal/60"}`}>
                     {l(label)} {active && <span className="sr-only">(current)</span>}
                   </span>
-                  <span className="col-span-4 text-right text-[13px] text-muted">{date ? fmtDate(date, lang, i === 2 || i === 3) : soldOut ? l({ en: "Closed", fr: "Close" }) : "—"}</span>
+                  <span className="col-span-4 text-right text-[13px] text-muted">{date ? fmtDate(date, lang, i === 2 || i === 3) : soldOut ? l({ en: "Closed", fr: "Close" }) : "-"}</span>
                   {i === arr.length - 1 && null}
                 </li>
               );

@@ -69,7 +69,7 @@ export function useCollection(): CollectionItem[] {
           priceEUR: it.priceEUR,
           plate: p?.plate ?? prior.plate,
           status: o.fulfilment,
-          material: isEd ? studioEdition.material : "—",
+          material: isEd ? studioEdition.material : "-",
           orderId: o.id,
           certificate: isEd
             ? {

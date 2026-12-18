@@ -3,7 +3,7 @@ import type { PlateStyle } from "@/lib/types";
 
 /**
  * Original illustrative "concept plates". They stand in for artwork photography
- * whose reuse has not been authorised. They are deliberately interpretive —
+ * whose reuse has not been authorised. They are deliberately interpretive -
  * a stylised maquette in the spirit of a character, never a copy of a work.
  */
 
@@ -319,7 +319,7 @@ export function ArtworkPlate({
       preserveAspectRatio={slice ? "xMidYMid slice" : "xMidYMid meet"}
       className={className}
       role="img"
-      aria-label={`${title} — concept plate (original illustration, not a photograph of the work)`}
+      aria-label={`${title}, concept plate (original illustration, not a photograph of the work)`}
     >
       <defs>
         <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="0" y2="1">

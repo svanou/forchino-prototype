@@ -167,7 +167,7 @@ export function ArtworkDetail({ slug }: { slug: string }) {
               {a.slug === "the-golfer" && (
                 <Link href={RELEASE_PATH} className="mt-4 block border border-charcoal p-5 transition-colors hover:bg-charcoal hover:text-ivory">
                   <span className="caption block !text-current opacity-70">{l({ en: "Also from this work · fictional release", fr: "Aussi de cette œuvre · édition fictive" })}</span>
-                  <span className="display mt-1 block text-[1.5rem]">Studio Edition No. 01 — 100 pieces</span>
+                  <span className="display mt-1 block text-[1.5rem]">Studio Edition No. 01 · 100 pieces</span>
                   <span className="mt-1 block text-[13px]">
                     <Price eur={studioEdition.priceEUR} showEUR={false} /> · {l({ en: "View the release", fr: "Voir l’édition" })} →
                   </span>
@@ -177,13 +177,13 @@ export function ArtworkDetail({ slug }: { slug: string }) {
                 <summary className="cursor-pointer text-charcoal">{l({ en: "Artwork, edition, offer: how acquisition works", fr: "Œuvre, édition, offre : comment fonctionne l’acquisition" })}</summary>
                 <ul className="mt-3 space-y-2 leading-relaxed">
                   <li>
-                    <strong className="font-medium text-charcoal">{l({ en: "Artwork", fr: "Œuvre" })}</strong> — {l({ en: "the work itself. It stays in the archive permanently.", fr: "l’œuvre elle-même. Elle demeure dans les archives." })}
+                    <strong className="font-medium text-charcoal">{l({ en: "Artwork", fr: "Œuvre" })}</strong>: {l({ en: "the work itself. It stays in the archive permanently.", fr: "l’œuvre elle-même. Elle demeure dans les archives." })}
                   </li>
                   <li>
-                    <strong className="font-medium text-charcoal">{l({ en: "Edition", fr: "Édition" })}</strong> — {l({ en: "a specific physical interpretation: material, size and numbered run.", fr: "une interprétation physique : matériau, taille et tirage numéroté." })}
+                    <strong className="font-medium text-charcoal">{l({ en: "Edition", fr: "Édition" })}</strong>: {l({ en: "a specific physical interpretation: material, size and numbered run.", fr: "une interprétation physique : matériau, taille et tirage numéroté." })}
                   </li>
                   <li>
-                    <strong className="font-medium text-charcoal">{l({ en: "Offer", fr: "Offre" })}</strong> — {l({ en: "the commercial terms: price, availability, territories and timing.", fr: "les conditions commerciales : prix, disponibilité, territoires et calendrier." })}
+                    <strong className="font-medium text-charcoal">{l({ en: "Offer", fr: "Offre" })}</strong>: {l({ en: "the commercial terms: price, availability, territories and timing.", fr: "les conditions commerciales : prix, disponibilité, territoires et calendrier." })}
                   </li>
                 </ul>
               </details>
@@ -261,7 +261,7 @@ function ZoomViewer({ onClose, plate, title, photo }: { onClose: () => void; pla
     };
   }, [onClose]);
   return (
-    <div role="dialog" aria-modal="true" aria-label={`${title} — zoom`} className="fixed inset-0 z-[90] bg-soft">
+    <div role="dialog" aria-modal="true" aria-label={`${title}, zoom`} className="fixed inset-0 z-[90] bg-soft">
       <div
         className="h-full w-full cursor-move overflow-hidden"
         onPointerMove={(e) => {

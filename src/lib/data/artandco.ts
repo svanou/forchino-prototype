@@ -71,7 +71,7 @@ export const artandco = {
     { when: { en: "6–29 Nov 2026", fr: "6–29 nov. 2026" }, what: { en: "Noi, I Grotteschi at Galerie Joseph, Paris: 124 sculptures across four decades.", fr: "Noi, I Grotteschi à la Galerie Joseph, Paris : 124 sculptures sur quatre décennies." } },
   ] as { when: L; what: L }[],
   /** THMG's published line on art. */
-  creed: { en: "Art cannot be managed — it must be supported.", fr: "L’art ne se gère pas — il se soutient." },
+  creed: { en: "Art cannot be managed. It must be supported.", fr: "L’art ne se gère pas. Il se soutient." },
   mission: {
     en: "Empower artists to focus on what matters most, their creativity and legacy, by supporting the management and development of their activities.",
     fr: "Permettre aux artistes de se concentrer sur l’essentiel, leur création et leur héritage, en soutenant la gestion et le développement de leurs activités.",

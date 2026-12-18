@@ -124,7 +124,7 @@ export function ReleasesAdmin() {
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="sm:col-span-2">
                     <span className="text-[11px] text-muted">Title</span>
-                    <input className={input} value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} placeholder="e.g. Nina — Studio Edition No. 02" />
+                    <input className={input} value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} placeholder="e.g. Nina, Studio Edition No. 02" />
                   </label>
                   <label>
                     <span className="text-[11px] text-muted">Artwork</span>
@@ -223,7 +223,7 @@ export function ReleasesAdmin() {
                   <span className="num">{o.id}</span>
                   <span>{o.collectorName}</span>
                   <span className={o.payment === "failed" ? "text-bad" : "text-ok"}>{o.payment}</span>
-                  <span className="num">{o.editionNumber ? `#${o.editionNumber}` : "—"}</span>
+                  <span className="num">{o.editionNumber ? `#${o.editionNumber}` : "-"}</span>
                 </li>
               ))}
             </ul>

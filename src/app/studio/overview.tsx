@@ -21,7 +21,7 @@ export function Overview() {
   ];
   return (
     <>
-      <StudioHeader title="Executive overview" sub="The Golfer — Studio Edition No. 01 · launch performance">
+      <StudioHeader title="Executive overview" sub="The Golfer, Studio Edition No. 01 · launch performance">
         <Link href="/studio/live" className="text-[12px] underline underline-offset-4">
           Open live monitor
         </Link>
@@ -94,7 +94,7 @@ export function Overview() {
               <div>
                 <dt className="text-muted">Returning collectors</dt>
                 <dd className="num mt-1 text-[1.2rem]">{m.returning}</dd>
-                <dd className="text-[11px] text-muted">{m.units ? pct(m.returning / m.units, 0) : "—"} of buyers</dd>
+                <dd className="text-[11px] text-muted">{m.units ? pct(m.returning / m.units, 0) : "-"} of buyers</dd>
               </div>
               <div>
                 <dt className="text-muted">New collectors</dt>
@@ -102,7 +102,7 @@ export function Overview() {
               </div>
               <div>
                 <dt className="text-muted">Paid media CAC</dt>
-                <dd className="num mt-1 text-[1.2rem]">{m.newCollectors ? eur(m.cac) : "—"}</dd>
+                <dd className="num mt-1 text-[1.2rem]">{m.newCollectors ? eur(m.cac) : "-"}</dd>
                 <dd className="text-[11px] text-muted">{eur(PAID_MEDIA_SPEND_EUR)} spend ÷ new collectors</dd>
               </div>
             </dl>

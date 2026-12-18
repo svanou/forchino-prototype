@@ -27,9 +27,9 @@ export function RaceSimulation() {
 
     log("SYS", "Public sale · 99 of 100 sold · 1 piece available");
     await sleep(700);
-    log("A", "Camille (Geneva) presses “Acquire” — request 1");
+    log("A", "Camille (Geneva) presses “Acquire”, request 1");
     await sleep(40);
-    log("B", "Kenji (Tokyo) presses “Acquire” 40 ms later — request 2");
+    log("B", "Kenji (Tokyo) presses “Acquire” 40 ms later, request 2");
     await sleep(500);
     const a = ledger.reserve("A", Date.now(), 600_000);
     sync();
@@ -60,7 +60,7 @@ export function RaceSimulation() {
     await sleep(1300);
     const c = ledger.confirm("B");
     sync();
-    if (c.ok) log("B", "Payment authorised. Order confirmed — edition 100/100.", "ok");
+    if (c.ok) log("B", "Payment authorised. Order confirmed, edition 100/100.", "ok");
     await sleep(400);
     const late = ledger.confirm("A");
     if (!late.ok) log("A", `Camille retries the old checkout tab: refused (${late.reason}). She sees the sold-out page and the waiting list.`, "info");

@@ -64,7 +64,7 @@ function PieceSheet({ it, onClose }: { it: CollectionItem; onClose: () => void }
       <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-[14px]">
         {[
           [l({ en: "Edition", fr: "Édition" }), it.editionLabel],
-          [l({ en: "Number", fr: "Numéro" }), it.editionNumber ? `${it.editionNumber} / ${it.editionSize}` : "—"],
+          [l({ en: "Number", fr: "Numéro" }), it.editionNumber ? `${it.editionNumber} / ${it.editionSize}` : "-"],
           [l({ en: "Acquired", fr: "Acquise le" }), new Date(it.acquiredAt).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" })],
           [l({ en: "Materials", fr: "Matériaux" }), it.material],
           [l({ en: "Acquisition price", fr: "Prix d’acquisition" }), <Price key="p" eur={it.priceEUR} showEUR={false} />],

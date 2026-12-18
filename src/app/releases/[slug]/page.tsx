@@ -8,7 +8,7 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  title: "The Golfer — Studio Edition No. 01",
+  title: "The Golfer, Studio Edition No. 01",
   description: "A fictional limited edition release, designed as a demonstration of a direct-to-collector drop. 100 numbered pieces.",
 };
 

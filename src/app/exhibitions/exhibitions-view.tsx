@@ -72,7 +72,7 @@ export function ExhibitionsView() {
                 </div>
                 <p className="col-span-9 col-start-4 text-[14px] text-muted md:col-span-3 md:col-start-auto">
                   {e.venue}
-                  {e.city !== "—" ? `, ${e.city}` : ""}
+                  {e.city !== "-" ? `, ${e.city}` : ""}
                 </p>
                 <span className="col-span-12 text-[12px] text-muted md:col-span-1 md:text-right">{l(kind[e.kind])}</span>
               </li>

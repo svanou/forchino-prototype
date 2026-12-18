@@ -1,4 +1,4 @@
-# Guillermo Forchino — direct-to-collector prototype
+# Guillermo Forchino, direct-to-collector prototype
 
 An independent product exploration of a direct-to-collector digital home for a contemporary artist, built as a working application for a private recruitment presentation to Art&Co (The Honourable Merchants Group).
 
@@ -48,7 +48,7 @@ Suggested path: `1` → `2` → open *Explore with the Studio* in the archive �
 
 - **Archive**: 24 works across the five series, editorial / gallery / timeline views, search, filters by series, year, material and availability, favourites, all persisted in the URL. Sold and archive works stay discoverable.
 - **Three acquisition journeys**: fine art by enquiry (contextual enquiry sheet with viewing, advisor and shipping requests), the limited edition drop, and a clearly speculative *objects* category.
-- **Signature drop**: *The Golfer — Studio Edition No. 01* (fictional: 100 pieces, €950, one per collector, 6–8 weeks). Reveal, story, details, acquire panel with a 100-cell inventory grid, sticky mobile purchase bar, release timeline, and a preserved sold-out page with waiting list.
+- **Signature drop**: *The Golfer, Studio Edition No. 01* (fictional: 100 pieces, €950, one per collector, 6–8 weeks). Reveal, story, details, acquire panel with a 100-cell inventory grid, sticky mobile purchase bar, release timeline, and a preserved sold-out page with waiting list.
 - **Checkout**: guest or collector account, country, address validation per country, insured / white-glove delivery by zone, estimated taxes and duties, payment simulation (no card fields at all). Edge cases: invalid address, unsupported destination, declined payment, expired reservation, sold out, successful retry.
 - **Collector account**: welcome, collection, invitations, orders and shipping progress, saved works, communication preferences, piece detail with care notes and a registry-based ownership-transfer walkthrough (no blockchain), and watermarked demonstration certificates.
 - **Studio**: executive overview (all KPIs derived from one order ledger, with live consistency checks), live drop monitor with an incident and recovery drill, release creation / scheduling / preview / publish / pause, launch readiness checklist, searchable orders with status updates and simulated refunds, analytics with a GA4-ready event taxonomy.
@@ -65,11 +65,11 @@ Set `NEXT_PUBLIC_IMAGE_MODE=concept` (see `.env.example`) to show only the conce
 
 `src/lib/data/` is a structured local catalogue:
 
-- `artist.ts`, `series.ts`, `exhibitions.ts` — verified facts from forchino.com.
-- `artworks.ts` — titles, series and years from the site; dimensions, most materials and some years are **demo** values. Every value carries a `source` (`verified`, `listed`, `demo`) and the UI marks non-verified values with † (demo) or * (listed price).
-- `catalogue.ts` — editions, offers and products. Fine-art prices are the listed shop prices; edition runs and remaining counts are demo values. The Studio Edition and objects are fictional.
-- `drop-seed.ts`, `collector.ts`, `shipping.ts` — simulated launch data, fictional collector, demo tax and shipping rules.
-- `stories.ts` — original editorial copy built on published facts, each with a note on its basis. No artist quotation is invented (the only quoted phrase, Cennini read “as if it were a novel”, is from the published biography).
+- `artist.ts`, `series.ts`, `exhibitions.ts`, verified facts from forchino.com.
+- `artworks.ts`, titles, series and years from the site; dimensions, most materials and some years are **demo** values. Every value carries a `source` (`verified`, `listed`, `demo`) and the UI marks non-verified values with † (demo) or * (listed price).
+- `catalogue.ts`, editions, offers and products. Fine-art prices are the listed shop prices; edition runs and remaining counts are demo values. The Studio Edition and objects are fictional.
+- `drop-seed.ts`, `collector.ts`, `shipping.ts`, simulated launch data, fictional collector, demo tax and shipping rules.
+- `stories.ts`, original editorial copy built on published facts, each with a note on its basis. No artist quotation is invented (the only quoted phrase, Cennini read “as if it were a novel”, is from the published biography).
 
 The Paris retrospective figure of 124 sculptures comes from the project brief.
 
@@ -123,8 +123,8 @@ Ready for Vercel (`npm run build` produces a fully static prerender for every ro
 
 ## Verification performed
 
-- `npx tsc --noEmit` (strict) — clean
-- `npm run lint` — clean
-- `npm run build` — 56 static pages, no errors
-- Automated crawl of all routes at 1440, 390 and 320 px — no console errors, no horizontal overflow, no dead internal links
+- `npx tsc --noEmit` (strict), clean
+- `npm run lint`, clean
+- `npm run build`, 56 static pages, no errors
+- Automated crawl of all routes at 1440, 390 and 320 px, no console errors, no horizontal overflow, no dead internal links
 - Scripted journeys: purchase with validation errors, unsupported destination, expired reservation, decline and retry, confirmation with edition 88, Studio totals updated (€83,600) with all consistency checks passing, certificate issued, sold-out and waiting list, race simulation, shortcuts 5 and 0, French and CHF persistence, URL filters, discovery search

@@ -70,7 +70,7 @@ export const offerForEdition = (editionId: string) => offers.find((o) => o.editi
 
 export const studioEdition: Release = {
   slug: "the-golfer-studio-edition-01",
-  title: "The Golfer — Studio Edition No. 01",
+  title: "The Golfer, Studio Edition No. 01",
   artworkSlug: "the-golfer",
   editionSize: 100,
   priceEUR: 950,
@@ -90,7 +90,7 @@ export const objects: Product[] = [
   {
     id: "obj-catalogue",
     kind: "object",
-    title: "Comœdia Mundi — The Book",
+    title: "Comœdia Mundi, The Book",
     subtitle: { en: "Clothbound catalogue, 240 pages", fr: "Catalogue relié toile, 240 pages" },
     offerId: "of-obj-catalogue",
     priceEUR: 85,
@@ -100,7 +100,7 @@ export const objects: Product[] = [
   {
     id: "obj-poster",
     kind: "object",
-    title: "Noi, I Grotteschi — Exhibition Print",
+    title: "Noi, I Grotteschi, Exhibition Print",
     subtitle: { en: "Archival print, 50 × 70 cm", fr: "Tirage d’art, 50 × 70 cm" },
     offerId: "of-obj-poster",
     priceEUR: 120,
@@ -110,7 +110,7 @@ export const objects: Product[] = [
   {
     id: "obj-miniature",
     kind: "object",
-    title: "The Wine Taster — Miniature",
+    title: "The Wine Taster, Miniature",
     subtitle: { en: "Studio miniature, 12 cm, unnumbered", fr: "Miniature d’atelier, 12 cm, non numérotée" },
     offerId: "of-obj-miniature",
     priceEUR: 380,
@@ -124,7 +124,7 @@ export const objectById = (id: string) => objects.find((o) => o.id === id);
 export const studioEditionProduct: Product = {
   id: "prd-golfer-studio-01",
   kind: "edition",
-  title: "The Golfer — Studio Edition No. 01",
+  title: "The Golfer, Studio Edition No. 01",
   subtitle: { en: "Cast resin, hand-finished · 1 of 100", fr: "Résine coulée, finition main · 1 sur 100" },
   artworkSlug: "the-golfer",
   offerId: "of-the-golfer-studio-01",

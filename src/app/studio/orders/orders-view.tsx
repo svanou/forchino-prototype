@@ -77,12 +77,12 @@ export function OrdersView() {
                   </td>
                   <td className="px-3">{o.collectorName}</td>
                   <td className="px-3">{o.country}</td>
-                  <td className="num px-3">{o.editionNumber ? `${o.editionNumber}/100` : "—"}</td>
+                  <td className="num px-3">{o.editionNumber ? `${o.editionNumber}/100` : "-"}</td>
                   <td className="px-3">
                     <Badge v={o.payment} />
                   </td>
-                  <td className="px-3">{o.payment === "paid" ? <Badge v={o.fulfilment} /> : "—"}</td>
-                  <td className="px-3 text-muted">{o.payment === "paid" ? shipLabel(o.fulfilment) : "—"}</td>
+                  <td className="px-3">{o.payment === "paid" ? <Badge v={o.fulfilment} /> : "-"}</td>
+                  <td className="px-3 text-muted">{o.payment === "paid" ? shipLabel(o.fulfilment) : "-"}</td>
                   <td className="num px-3">{eur(o.totalEUR)}</td>
                   <td className="num px-3 text-muted">{o.createdAt.slice(0, 16).replace("T", " ")}</td>
                 </tr>
@@ -100,7 +100,7 @@ export function OrdersView() {
               {[
                 ["Collector", current.collectorName],
                 ["Country", current.country],
-                ["Edition number", current.editionNumber ? `${current.editionNumber} / 100` : "—"],
+                ["Edition number", current.editionNumber ? `${current.editionNumber} / 100` : "-"],
                 ["Created", current.createdAt.replace("T", " ").slice(0, 19)],
                 ["Subtotal", eur(current.subtotalEUR)],
                 ["Shipping", eur(current.shippingEUR)],

@@ -242,7 +242,7 @@ export function CheckoutView() {
                   {destinations.map((d) => (
                     <option key={d.code} value={d.code}>
                       {d.name[lang]}
-                      {!d.supported ? ` — ${l({ en: "not yet available", fr: "pas encore disponible" })}` : ""}
+                      {!d.supported ? `, ${l({ en: "not yet available", fr: "pas encore disponible" })}` : ""}
                     </option>
                   ))}
                 </select>
@@ -375,10 +375,10 @@ export function CheckoutView() {
               )}
               <div className="grid gap-3 sm:grid-cols-2">
                 <button className="btn btn-primary" disabled={paying || (hasEdition && !inv.mine)} onClick={() => void pay("approve")}>
-                  {paying ? l({ en: "Authorising…", fr: "Autorisation…" }) : payError ? l({ en: "Try again — approve", fr: "Réessayer — accepter" }) : l({ en: "Pay — approved (demo)", fr: "Payer — accepté (démo)" })}
+                  {paying ? l({ en: "Authorising…", fr: "Autorisation…" }) : payError ? l({ en: "Try again: approve", fr: "Réessayer : accepter" }) : l({ en: "Pay: approved (demo)", fr: "Payer : accepté (démo)" })}
                 </button>
                 <button className="btn btn-ghost" disabled={paying || (hasEdition && !inv.mine)} onClick={() => void pay("decline")}>
-                  {l({ en: "Pay — declined (demo)", fr: "Payer — refusé (démo)" })}
+                  {l({ en: "Pay: declined (demo)", fr: "Payer : refusé (démo)" })}
                 </button>
               </div>
               {s.declineNextPayment && <p className="caption">{l({ en: "Scenario “Payment failure” is active: the next payment will be declined whichever button you choose.", fr: "Scénario « Échec de paiement » actif : le prochain paiement sera refusé quel que soit le bouton." })}</p>}
@@ -439,7 +439,7 @@ export function CheckoutView() {
               </div>
               <div className="flex justify-between">
                 <dt>{l({ en: "Estimated taxes & duties", fr: "Taxes et droits estimés" })}</dt>
-                <dd>{step >= 3 ? <Price eur={tax} showEUR={false} /> : <span className="text-muted">—</span>}</dd>
+                <dd>{step >= 3 ? <Price eur={tax} showEUR={false} /> : <span className="text-muted">-</span>}</dd>
               </div>
               <div className="flex justify-between border-t border-line pt-3 text-[16px]">
                 <dt>Total</dt>

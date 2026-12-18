@@ -4,7 +4,7 @@ import { seriesTitle } from "./data/series";
 import type { Artwork, Lang } from "./types";
 
 /**
- * "Explore with the Studio" — a local, rule-based discovery engine.
+ * "Explore with the Studio", a local, rule-based discovery engine.
  * It only ever returns entries from the structured catalogue and only states
  * facts present in that data. No language model is called.
  */

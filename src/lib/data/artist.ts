@@ -13,7 +13,7 @@ export const artist: Artist = {
   website: "https://www.forchino.com/",
   milestones: [
     { year: "1952", source: "verified", text: { en: "Born in Rosario, Argentina.", fr: "Naît à Rosario, en Argentine." } },
-    { year: "—", source: "verified", text: { en: "Studies Fine Arts at the National University of Rosario, then restoration and conservation at Paris 1 Panthéon-Sorbonne on a French government scholarship.", fr: "Études de Beaux-Arts à l’Université nationale de Rosario, puis de restauration et conservation à Paris 1 Panthéon-Sorbonne, boursier du gouvernement français." } },
+    { year: "-", source: "verified", text: { en: "Studies Fine Arts at the National University of Rosario, then restoration and conservation at Paris 1 Panthéon-Sorbonne on a French government scholarship.", fr: "Études de Beaux-Arts à l’Université nationale de Rosario, puis de restauration et conservation à Paris 1 Panthéon-Sorbonne, boursier du gouvernement français." } },
     { year: "1984", source: "verified", text: { en: "Founds and leads the first restoration and conservation department of the Juan B. Castagnino Museum of Fine Arts.", fr: "Fonde et dirige le premier département de restauration et conservation du musée des Beaux-Arts Juan B. Castagnino." } },
     { year: "1985", source: "verified", text: { en: "Settles permanently in Paris. Takes part in the group exhibition Desafinados.", fr: "S’installe définitivement à Paris. Participe à l’exposition collective Desafinados." } },
     { year: "1987", source: "verified", text: { en: "Awarded first prize for sculpture by Pierre Restany for HLM, at the Espace latino-américain.", fr: "Premier prix de sculpture décerné par Pierre Restany pour HLM, à l’Espace latino-américain." } },

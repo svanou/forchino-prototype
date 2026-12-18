@@ -22,8 +22,8 @@ export function StudioExplorer() {
     <div className="flex h-full flex-col">
       <p className="text-[13px] leading-relaxed text-muted">
         {l({
-          en: "Describe what you are drawn to and the studio will suggest works from the catalogue. This demonstration uses local search over structured data — no AI service is connected, and it never invents details.",
-          fr: "Décrivez ce qui vous attire et l’atelier vous suggérera des œuvres du catalogue. Cette démonstration utilise une recherche locale sur des données structurées — aucun service d’IA n’est connecté, et rien n’est inventé.",
+          en: "Describe what you are drawn to and the studio will suggest works from the catalogue. This demonstration uses local search over structured data, no AI service is connected, and it never invents details.",
+          fr: "Décrivez ce qui vous attire et l’atelier vous suggérera des œuvres du catalogue. Cette démonstration utilise une recherche locale sur des données structurées, aucun service d’IA n’est connecté, et rien n’est inventé.",
         })}
       </p>
       <div className="mt-6 flex-1 space-y-8">
