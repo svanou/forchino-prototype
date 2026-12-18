@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { GolferExperience } from "@/components/luxe/GolferExperience";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
@@ -187,6 +188,10 @@ export function ReleaseView() {
         </div>
         <p className="caption mt-8 md:text-right">{l({ en: "All commercial parameters are fictional demonstration values.", fr: "Tous les paramètres commerciaux sont des valeurs fictives de démonstration." })}</p>
       </section>
+
+      <div className="wrap py-24 md:py-32">
+        <GolferExperience first="edition" />
+      </div>
 
       {/* 4. Acquire */}
       <section ref={acquireRef} id="acquire" className="scroll-mt-20 bg-charcoal py-24 text-ivory md:py-32" aria-labelledby="acq-title">

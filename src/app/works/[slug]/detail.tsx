@@ -18,6 +18,7 @@ import { EnquiryDialog, type EnquiryKind } from "@/components/commerce/EnquiryDi
 import { RELEASE_PATH } from "@/lib/demo";
 import { imageMode } from "@/components/art/ArtworkImage";
 import { Listen } from "@/components/luxe/Listen";
+import { GolferExperience } from "@/components/luxe/GolferExperience";
 import { ScaleView } from "@/components/luxe/ScaleView";
 import { Sheet } from "@/components/ui/Dialog";
 
@@ -114,6 +115,12 @@ export function ArtworkDetail({ slug }: { slug: string }) {
             <p className="caption mt-2">{l({ en: "Editorial context written for this prototype from published facts.", fr: "Contexte éditorial rédigé pour ce prototype à partir de faits publiés." })}</p>
             <div className="mt-6 flex flex-wrap items-center gap-6">
               <Listen text={`${a.title}. ${l(a.context)}`} />
+              {a.slug === "the-golfer" && (
+                <a href="#experience" className="inline-flex items-center gap-2 text-[13px]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-current/30 text-[10px]">360°</span>
+                  {l({ en: "360° and in your room", fr: "360° et dans votre pièce" })}
+                </a>
+              )}
               {dims && (
                 <button className="inline-flex items-center gap-2 text-[13px]" onClick={() => setScaleOpen(true)}>
                   <span className="flex h-8 w-8 items-center justify-center rounded-full border border-current/30">
@@ -209,6 +216,12 @@ export function ArtworkDetail({ slug }: { slug: string }) {
           </div>
         </div>
       </div>
+
+      {a.slug === "the-golfer" && (
+        <div className="wrap mt-28">
+          <GolferExperience first="bronze" />
+        </div>
+      )}
 
       <section className="wrap mt-28 grid gap-10 md:grid-cols-12" aria-labelledby="exh">
         <h2 id="exh" className="display text-[2.2rem] md:col-span-4">

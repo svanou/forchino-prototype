@@ -31,3 +31,16 @@ export const photos = {
   scream: A + "6ad89bbc7b64ac044b3030a7_download.webp",
   golfer: A + "6aeb315dd13f596bd3049578_kopie-van-4l4a4494-editar-2.webp",
 } as const;
+
+/** Six studio views of The Golfer (painted version, archive 2024), ordered around the piece. */
+const G = "https://cdn.prod.website-files.com/6ad245203bc035a635b6ad67/";
+export const golferViews = [
+  G + "6ad89b0727b5e249cb0a7292_download.webp",
+  G + "6ad89b0827b5e249cb0a72b6_download.webp",
+  G + "6ad89b0827b5e249cb0a729f_download.webp",
+  G + "6ad89b0827b5e249cb0a72a2_download.webp",
+  G + "6ad89b0827b5e249cb0a72b3_download.webp",
+  G + "6ad89b0827b5e249cb0a72b0_download.webp",
+];
+/** Published photograph of the bronze (2026) on the shop page. */
+export const golferBronze = G + "6aeb3366961e39d256192df1_6aeb32f4cc59dc1346963933_guillermo-forchino-the-golfer-bronze-sculpture-01.webp";
