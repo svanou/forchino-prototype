@@ -90,7 +90,7 @@ export const artandco = {
     {
       name: "Guillermo Forchino",
       discipline: { en: "Sculptor · Paris", fr: "Sculpteur · Paris" },
-      status: { en: "Publicly associated with THMG: trademarks, the documentary Libre comme l’Art, the Paris retrospective. This site is an independent concept.", fr: "Publiquement associé à THMG : marques, documentaire Libre comme l’Art, rétrospective parisienne. Ce site est un concept indépendant." },
+      status: { en: "The founder presented his support for Forchino on B SMART. This site is an independent concept of what his digital home could be.", fr: "Le fondateur a présenté son accompagnement de Forchino sur B SMART. Ce site est un concept indépendant de ce que pourrait être sa maison numérique." },
       href: "/",
       photo: "https://cdn.prod.website-files.com/6a7d70e64a34aa1abbdca639/6abcdf174ad5ca4ebdf82620_Guillermo-forchino-about.avif",
     },

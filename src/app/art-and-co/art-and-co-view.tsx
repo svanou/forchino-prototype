@@ -1,18 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
 import { useT } from "@/lib/i18n";
-import { artandco, observedPrices, trademarkClasses } from "@/lib/data/artandco";
+import { artandco } from "@/lib/data/artandco";
 import { photos } from "@/lib/data/photos";
+import { series } from "@/lib/data/series";
 import { LangSwitch } from "@/components/site/Prefs";
 import { Reveal } from "@/components/ui/Reveal";
-import { C, CountUp, DemoFunnel, PriceChart } from "@/components/artandco/Charts";
 
 const N = "#0F1B2D";
+const GOLD = "#BF8F3A";
 const ease = [0.22, 1, 0.36, 1] as const;
+type L = { en: string; fr: string };
 
 function Eyebrow({ n, children, light = false }: { n: string; children: React.ReactNode; light?: boolean }) {
   return (
@@ -24,18 +26,206 @@ function Eyebrow({ n, children, light = false }: { n: string; children: React.Re
   );
 }
 
+/* ---------- Small diagrams, one per promise. Illustrative, no figures. ---------- */
+
+function DiagramCollector() {
+  return (
+    <svg viewBox="0 0 200 120" className="h-full w-full" aria-hidden>
+      <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" strokeOpacity=".25" />
+      <motion.circle cx="60" cy="60" r="10" fill={GOLD} initial={{ cx: 60 }} whileInView={{ cx: [60, 140, 140] }} viewport={{ once: true }} transition={{ duration: 2.2, ease }} />
+      <circle cx="140" cy="60" r="34" fill="none" stroke="currentColor" strokeOpacity=".6" />
+      <text x="60" y="110" textAnchor="middle" fontSize="9" fill="currentColor" fillOpacity=".55">seller</text>
+      <text x="140" y="110" textAnchor="middle" fontSize="9" fill="currentColor" fillOpacity=".55">collector</text>
+    </svg>
+  );
+}
+function DiagramWholeWork() {
+  return (
+    <svg viewBox="0 0 200 120" className="h-full w-full" aria-hidden>
+      {series.map((s, i) => (
+        <g key={s.slug}>
+          <motion.rect x={14 + i * 36} width="26" rx="2" fill={i === 0 ? GOLD : "currentColor"} fillOpacity={i === 0 ? 1 : 0.55} initial={{ height: i === 0 ? 70 : 8, y: i === 0 ? 30 : 92 }} whileInView={{ height: 70, y: 30 }} viewport={{ once: true }} transition={{ duration: 1.4, delay: 0.3 + i * 0.12, ease }} />
+          <text x={27 + i * 36} y="114" textAnchor="middle" fontSize="6.5" fill="currentColor" fillOpacity=".55">{s.title.split(" ")[0]}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+function DiagramRarity() {
+  return (
+    <svg viewBox="0 0 200 120" className="h-full w-full" aria-hidden>
+      {Array.from({ length: 60 }).map((_, i) => {
+        const x = 16 + (i % 15) * 12, y = 22 + Math.floor(i / 15) * 22;
+        const keep = i % 5 === 0;
+        return <motion.circle key={i} cx={x} cy={y} r="3.6" fill={keep ? GOLD : "currentColor"} initial={{ opacity: 0.55 }} whileInView={{ opacity: keep ? 1 : 0.1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.4 + (i % 15) * 0.04 }} />;
+      })}
+    </svg>
+  );
+}
+function DiagramLegacy() {
+  return (
+    <svg viewBox="0 0 200 120" className="h-full w-full" aria-hidden>
+      <motion.path d="M10 100 C 60 100, 80 60, 120 50 S 180 20, 192 14" fill="none" stroke={GOLD} strokeWidth="2" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, ease }} />
+      {[
+        [40, 98, "studio"],
+        [110, 54, "collectors"],
+        [180, 18, "museums"],
+      ].map(([x, y, t]) => (
+        <g key={String(t)}>
+          <circle cx={Number(x)} cy={Number(y)} r="4" fill="currentColor" />
+          <text x={Number(x)} y={Number(y) + 16} textAnchor="middle" fontSize="8" fill="currentColor" fillOpacity=".55">{t}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+function DiagramCloser() {
+  return (
+    <svg viewBox="0 0 200 120" className="h-full w-full" aria-hidden>
+      <circle cx="30" cy="60" r="12" fill={GOLD} />
+      <circle cx="170" cy="60" r="12" fill="currentColor" />
+      <motion.line x1="42" y1="60" x2="158" y2="60" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease }} />
+      <text x="30" y="92" textAnchor="middle" fontSize="9" fill="currentColor" fillOpacity=".55">artist</text>
+      <text x="170" y="92" textAnchor="middle" fontSize="9" fill="currentColor" fillOpacity=".55">collector</text>
+    </svg>
+  );
+}
+function DiagramChannel() {
+  return (
+    <svg viewBox="0 0 200 120" className="h-full w-full" aria-hidden>
+      <rect x="20" y="30" width="60" height="60" fill="none" stroke="currentColor" strokeOpacity=".3" strokeDasharray="3 3" />
+      <text x="50" y="64" textAnchor="middle" fontSize="8" fill="currentColor" fillOpacity=".45">one show</text>
+      <motion.path d="M100 60 H 190" stroke={GOLD} strokeWidth="6" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease }} />
+      <text x="145" y="84" textAnchor="middle" fontSize="8" fill="currentColor" fillOpacity=".55">a lasting channel</text>
+    </svg>
+  );
+}
+
+const PROMISES: { at: string; idea: L; promise: L; forArtist: L; Diagram: () => React.ReactElement }[] = [
+  {
+    at: "01:30",
+    idea: { en: "He looks at the project as a collector first.", fr: "Il aborde le projet d’abord en collectionneur." },
+    promise: { en: "Built from the collector’s side", fr: "Pensé depuis le collectionneur" },
+    forArtist: { en: "Discovery, information and acquisition are designed around what a buyer of art expects.", fr: "Découverte, information et acquisition sont pensées autour de ce qu’attend un acheteur d’art." },
+    Diagram: DiagramCollector,
+  },
+  {
+    at: "03:35",
+    idea: { en: "The public knows only part of the work; the darker, engaged series deserve to be seen too.", fr: "Le public ne connaît qu’une partie de l’œuvre ; les séries plus sombres et engagées méritent aussi d’être vues." },
+    promise: { en: "The whole body of work", fr: "Toute l’œuvre, pas seulement la plus connue" },
+    forArtist: { en: "Every series gets a place, including the ones the market rarely shows.", fr: "Chaque série trouve sa place, y compris celles que le marché montre peu." },
+    Diagram: DiagramWholeWork,
+  },
+  {
+    at: "07:30",
+    idea: { en: "Controlling volumes is part of rarity.", fr: "La maîtrise des volumes participe à la rareté." },
+    promise: { en: "Rarity, chosen", fr: "Une rareté choisie" },
+    forArtist: { en: "You decide what is released, in what number and when.", fr: "Vous décidez ce qui sort, en quel nombre et quand." },
+    Diagram: DiagramRarity,
+  },
+  {
+    at: "08:40",
+    idea: { en: "Recognition, transmission and a place in institutional collections.", fr: "Reconnaissance, transmission et entrée dans des collections institutionnelles." },
+    promise: { en: "A legacy, not just sales", fr: "Un héritage, pas seulement des ventes" },
+    forArtist: { en: "The work and its history stay documented and visible long after each sale.", fr: "L’œuvre et son histoire restent documentées et visibles bien après chaque vente." },
+    Diagram: DiagramLegacy,
+  },
+  {
+    at: "10:20",
+    idea: { en: "Bring the artist and the collector closer together.", fr: "Rapprocher l’artiste et le collectionneur." },
+    promise: { en: "A direct relationship", fr: "Une relation directe" },
+    forArtist: { en: "You know who lives with your work, and they hear from you.", fr: "Vous savez qui vit avec votre œuvre, et ils ont de vos nouvelles." },
+    Diagram: DiagramCloser,
+  },
+  {
+    at: "11:00",
+    idea: { en: "Many artists are fragile when they depend on galleries alone, and unsure what follows an exhibition.", fr: "Beaucoup d’artistes sont fragiles quand ils dépendent des seules galeries, et incertains de la suite d’une exposition." },
+    promise: { en: "A channel of your own", fr: "Un canal qui vous appartient" },
+    forArtist: { en: "Not one show and then silence: a lasting home that keeps working between exhibitions.", fr: "Pas une exposition puis le silence : une maison durable qui continue de vivre entre deux expositions." },
+    Diagram: DiagramChannel,
+  },
+];
+
+/* ---------- Before / after network ---------- */
+function ModelSwitch() {
+  const { l } = useT();
+  const [after, setAfter] = useState(true);
+  const nodes = after
+    ? [
+        { id: "a", x: 50, y: 50, r: 9, label: l({ en: "Artist", fr: "Artiste" }), gold: true },
+        { id: "o", x: 50, y: 50, r: 0, label: "" },
+      ]
+    : [];
+  const ring = Array.from({ length: 8 }).map((_, i) => {
+    const t = (i / 8) * Math.PI * 2;
+    return { x: 50 + Math.cos(t) * 34, y: 50 + Math.sin(t) * 34 };
+  });
+  return (
+    <div>
+      <div className="flex border border-ivory/30 text-[13px]" role="tablist">
+        {[
+          [false, l({ en: "Through intermediaries", fr: "Par intermédiaires" })],
+          [true, l({ en: "With Art&Co", fr: "Avec Art&Co" })],
+        ].map(([v, lab]) => (
+          <button key={String(v)} role="tab" aria-selected={after === v} onClick={() => setAfter(Boolean(v))} className={`flex-1 px-4 py-2 transition-colors ${after === v ? "bg-ivory text-charcoal" : "text-ivory/70"}`}>
+            {lab as string}
+          </button>
+        ))}
+      </div>
+      <svg viewBox="0 0 100 100" className="mt-6 aspect-square w-full" role="img" aria-label={after ? "Artist connected directly to collectors" : "Artist reaching collectors through galleries"}>
+        <circle cx="50" cy="50" r="34" fill="none" stroke="rgba(244,241,234,0.12)" />
+        {!after &&
+          [0, 1, 2].map((g) => {
+            const t = (g / 3) * Math.PI * 2 + 0.5;
+            return <motion.circle key={g} r="5" fill="rgba(244,241,234,0.35)" initial={false} animate={{ cx: 50 + Math.cos(t) * 18, cy: 50 + Math.sin(t) * 18 }} />;
+          })}
+        {ring.map((p, i) => {
+          const g = Math.floor((i / 8) * 3);
+          const t = (g / 3) * Math.PI * 2 + 0.5;
+          const gx = 50 + Math.cos(t) * 18, gy = 50 + Math.sin(t) * 18;
+          return (
+            <motion.line
+              key={i}
+              initial={false}
+              animate={after ? { x1: 50, y1: 50, x2: p.x, y2: p.y } : { x1: gx, y1: gy, x2: p.x, y2: p.y }}
+              transition={{ duration: 0.9, ease }}
+              stroke={after ? GOLD : "rgba(244,241,234,0.3)"}
+              strokeWidth="0.6"
+            />
+          );
+        })}
+        {!after &&
+          [0, 1, 2].map((g) => {
+            const t = (g / 3) * Math.PI * 2 + 0.5;
+            return <motion.line key={g} initial={false} x1="50" y1="50" x2={50 + Math.cos(t) * 18} y2={50 + Math.sin(t) * 18} stroke="rgba(244,241,234,0.3)" strokeWidth="0.6" />;
+          })}
+        {ring.map((p, i) => (
+          <circle key={i} cx={p.x} cy={p.y} r="3" fill="rgba(244,241,234,0.85)" />
+        ))}
+        <circle cx="50" cy="50" r="7" fill={GOLD} />
+        <text x="50" y="66" textAnchor="middle" fontSize="3.6" fill="rgba(244,241,234,0.7)">{l({ en: "artist", fr: "artiste" })}</text>
+        {nodes.length === 0 && <text x="50" y="96" textAnchor="middle" fontSize="3.2" fill="rgba(244,241,234,0.5)">{l({ en: "galleries in between", fr: "des galeries entre les deux" })}</text>}
+      </svg>
+      <p className="mt-2 text-center text-[12px] text-ivory/50">
+        {after
+          ? l({ en: "Each collector is known to the artist, and the relationship continues after the sale.", fr: "Chaque collectionneur est connu de l’artiste, et la relation continue après la vente." })
+          : l({ en: "Collectors are reached show by show, and the link often ends with the exhibition.", fr: "Les collectionneurs sont touchés exposition par exposition, et le lien s’arrête souvent avec elle." })}
+      </p>
+      <p className="mt-1 text-center text-[11px] text-ivory/35">{l({ en: "Illustrative diagram", fr: "Schéma illustratif" })}</p>
+    </div>
+  );
+}
+
 export function ArtAndCoView() {
-  const { l, lang } = useT();
+  const { l } = useT();
   const a = artandco;
   const reduce = useReducedMotion();
   const hero = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
   const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
   const titleY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-  const eur = (n: number) => new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-GB", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(Math.round(n));
-  const bronze = observedPrices.filter((p) => p.material === "bronze");
-  const resin = observedPrices.filter((p) => p.material === "resin");
-  const avg = (xs: typeof observedPrices) => xs.reduce((s, x) => s + x.price, 0) / xs.length;
+  const [active, setActive] = useState(0);
+  const P = PROMISES[active];
 
   return (
     <div className="bg-ivory">
@@ -58,40 +248,36 @@ export function ArtAndCoView() {
         <div className="wrap flex min-h-[100svh] flex-col justify-between pb-14 pt-36">
           <motion.div style={reduce ? undefined : { y: titleY }}>
             <motion.p className="text-[12px] tracking-[0.3em] text-ivory/55 uppercase" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.2 }}>
-              The Honourable Merchants Group · {l({ en: "Art division", fr: "Division art" })}
+              {l({ en: "For artists", fr: "Pour les artistes" })}
             </motion.p>
             <h1 className="display mt-6 overflow-hidden text-[clamp(5rem,19vw,18rem)] leading-[0.8]">
-              <motion.span className="inline-block" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 1.3, ease }}>
-                Art
-              </motion.span>
-              <motion.span className="display-italic inline-block" style={{ color: C.bronze }} initial={{ y: "100%", rotate: -8 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 1.3, delay: 0.12, ease }}>
-                &amp;
-              </motion.span>
-              <motion.span className="inline-block" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 1.3, delay: 0.24, ease }}>
-                Co
-              </motion.span>
+              <motion.span className="inline-block" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 1.3, ease }}>Art</motion.span>
+              <motion.span className="display-italic inline-block" style={{ color: GOLD }} initial={{ y: "100%", rotate: -8 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 1.3, delay: 0.12, ease }}>&amp;</motion.span>
+              <motion.span className="inline-block" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 1.3, delay: 0.24, ease }}>Co</motion.span>
             </h1>
           </motion.div>
           <motion.div className="grid gap-10 md:grid-cols-12 md:items-end" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.7, ease }}>
-            <p className="display-italic text-[clamp(1.9rem,3.8vw,3.2rem)] leading-[1.08] md:col-span-7">“{l(a.creed)}”</p>
+            <p className="display text-[clamp(2.2rem,4.4vw,3.8rem)] leading-[1.02] md:col-span-7">
+              {l({ en: "Bring the artist", fr: "Rapprocher l’artiste" })} <span className="display-italic" style={{ color: GOLD }}>{l({ en: "and the collector closer.", fr: "et le collectionneur." })}</span>
+            </p>
             <div className="md:col-span-4 md:col-start-9">
               <p className="text-[15px] leading-relaxed text-ivory/75">{l(a.mission)}</p>
-              <p className="mt-6 flex items-center gap-3 text-[12px] text-ivory/45">
-                <span className="h-8 w-px animate-pulse bg-ivory/40" /> {l({ en: "Scroll", fr: "Défiler" })}
-              </p>
+              <a href="#why" className="mt-6 inline-flex items-center gap-3 text-[13px] text-ivory/70 hover:text-ivory">
+                <span className="h-8 w-px animate-pulse bg-ivory/40" /> {l({ en: "Why work with Art&Co", fr: "Pourquoi travailler avec Art&Co" })}
+              </a>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Marquee */}
+      {/* Marquee of the six promises */}
       <div className="overflow-hidden border-b border-line bg-paper py-5" aria-hidden>
-        <div className="flex w-max animate-[marquee_38s_linear_infinite] gap-14 whitespace-nowrap">
+        <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-14 whitespace-nowrap">
           {[0, 1].map((k) => (
             <div key={k} className="flex gap-14">
-              {["Legacy", "Collectors", "Editions", "Provenance", "Scarcity", "Transmission", "Independence", "Craft"].map((w) => (
-                <span key={w + k} className="display-italic text-[2rem] text-charcoal/70">
-                  {w} <span className="not-italic" style={{ color: C.bronze }}>·</span>
+              {PROMISES.map((p) => (
+                <span key={p.at + k} className="display-italic text-[2rem] text-charcoal/70">
+                  {l(p.promise)} <span className="not-italic" style={{ color: GOLD }}>·</span>
                 </span>
               ))}
             </div>
@@ -99,321 +285,162 @@ export function ArtAndCoView() {
         </div>
       </div>
 
-      {/* Key figures */}
-      <section className="border-b border-line"><div className="wrap grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          { v: 4, f: (n: number) => String(Math.round(n)), k: { en: "Houses in the THMG constellation", fr: "Maisons dans la constellation THMG" } },
-          { v: 100, f: (n: number) => `${Math.round(n)}k`, k: { en: "Art & Co SA share capital, CHF", fr: "Capital d’Art & Co SA, CHF" } },
-          { v: 124, f: (n: number) => String(Math.round(n)), k: { en: "Sculptures at the Paris retrospective", fr: "Sculptures à la rétrospective parisienne" } },
-          { v: 6, f: (n: number) => String(Math.round(n)), k: { en: "Trademark classes filed", fr: "Classes de marque déposées" } },
-        ].map((x) => (
-          <div key={x.k.en} className="bg-ivory px-2 py-12 sm:px-8">
-            <p className="display text-[clamp(3rem,5vw,4.6rem)] leading-none">
-              <CountUp to={x.v} format={x.f} />
-            </p>
-            <p className="mt-3 text-[13px] text-muted">{l(x.k)}</p>
-          </div>
-        ))}
-      </div></section>
-
-      {/* What they do */}
-      <section className="wrap py-28 md:py-40">
+      {/* Why: interactive promises */}
+      <section id="why" className="wrap scroll-mt-10 py-28 md:py-40">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <Eyebrow n="01">{l({ en: "What Art&Co does", fr: "Ce que fait Art&Co" })}</Eyebrow>
+          <div className="md:col-span-6">
+            <Eyebrow n="01">{l({ en: "Why artists work with Art&Co", fr: "Pourquoi travailler avec Art&Co" })}</Eyebrow>
             <h2 className="display mt-6 text-[clamp(2.6rem,5.4vw,4.8rem)] leading-[0.92]">
-              {l({ en: "The artist creates.", fr: "L’artiste crée." })} <span className="display-italic" style={{ color: "#927656" }}>{l({ en: "Art&Co carries the rest.", fr: "Art&Co porte le reste." })}</span>
+              {l({ en: "Six promises,", fr: "Six promesses," })} <span className="display-italic" style={{ color: "#927656" }}>{l({ en: "in the founder’s words.", fr: "dans les mots du fondateur." })}</span>
             </h2>
           </div>
-          <p className="text-[17px] leading-relaxed text-charcoal/80 md:col-span-6 md:col-start-7 md:pt-12">
+          <p className="text-[16px] leading-relaxed text-charcoal/75 md:col-span-5 md:col-start-8 md:pt-14">
             {l({
-              en: "Art&Co is the art division of The Honourable Merchants Group. It supports established artists in managing and developing their activity, and gives each one an official digital home that joins storytelling, heritage, collector relationships and direct commerce, while the artist keeps full independence.",
-              fr: "Art&Co est la division art de The Honourable Merchants Group. Elle accompagne des artistes établis dans la gestion et le développement de leur activité, et offre à chacun une maison numérique officielle qui réunit récit, patrimoine, relation collectionneur et commerce direct, tandis que l’artiste garde toute son indépendance.",
+              en: "Each promise comes from an idea François-Henri Bennahmias expressed on B SMART’s Art & Marché, 3 November 2026. Ideas are paraphrased, with the approximate moment in the interview.",
+              fr: "Chaque promesse vient d’une idée exprimée par François-Henri Bennahmias dans Art & Marché sur B SMART, le 3 novembre 2026. Les idées sont résumées, avec le moment approximatif de l’entretien.",
             })}
           </p>
         </div>
-        <ol className="mt-20 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {a.pillars.map((p, i) => (
-            <Reveal key={p.title.en} delay={i * 0.05}>
-              <li className="group h-full bg-ivory p-8 transition-colors duration-500 hover:bg-[#0F1B2D] hover:text-ivory md:p-10">
-                <span className="text-[12px] tabular-nums text-muted group-hover:text-ivory/50">0{i + 1}</span>
-                <p className="display mt-10 text-[2.3rem] leading-none">{l(p.title)}</p>
-                <p className="mt-4 text-[14px] leading-relaxed text-charcoal/75 group-hover:text-ivory/70">{l(p.text)}</p>
+
+        <div className="mt-16 grid gap-10 lg:grid-cols-12">
+          <ol className="lg:col-span-6">
+            {PROMISES.map((p, i) => (
+              <li key={p.at}>
+                <button
+                  onClick={() => setActive(i)}
+                  onMouseEnter={() => setActive(i)}
+                  aria-pressed={active === i}
+                  className="group flex w-full items-baseline gap-5 border-t border-line py-5 text-left"
+                >
+                  <span className="w-6 text-[12px] tabular-nums text-muted">0{i + 1}</span>
+                  <span className={`display flex-1 text-[clamp(1.7rem,3vw,2.5rem)] leading-tight transition-colors duration-500 ${active === i ? "text-charcoal" : "text-charcoal/35"}`}>{l(p.promise)}</span>
+                  <span className="text-[11px] tabular-nums text-muted">≈ {p.at}</span>
+                </button>
               </li>
-            </Reveal>
-          ))}
-        </ol>
-      </section>
-
-      {/* Market reading: charts */}
-      <section className="py-28 text-ivory md:py-40" style={{ background: N }}>
-        <div className="wrap">
-          <Eyebrow n="02" light>{l({ en: "Reading the market", fr: "Lire le marché" })}</Eyebrow>
-          <div className="mt-6 grid gap-10 md:grid-cols-12">
-            <h2 className="display text-[clamp(2.6rem,5.4vw,4.8rem)] leading-[0.92] md:col-span-6">
-              {l({ en: "Nine works for sale. One hundred and eighty-five in the archive.", fr: "Neuf œuvres en vente. Cent quatre-vingt-cinq aux archives." })}
-            </h2>
-            <p className="text-[15px] leading-relaxed text-ivory/70 md:col-span-5 md:col-start-8 md:pt-4">
-              {l({
-                en: "Today the public shop shows a price and an email form, with no direct payment. That gap is the opportunity: decide which pieces can be bought online and which deserve an advisor.",
-                fr: "Aujourd’hui, la boutique publique affiche un prix puis un formulaire, sans paiement direct. Cet écart est l’opportunité : décider quelles pièces s’achètent en ligne et lesquelles méritent un conseiller.",
-              })}
-            </p>
-          </div>
-
-          <div className="mt-16 grid gap-16 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <PriceChart />
-            </div>
-            <div className="grid content-start gap-px bg-ivory/10 sm:grid-cols-2 lg:col-span-4 lg:col-start-9 lg:grid-cols-1">
-              {[
-                { v: avg(bronze), k: { en: "Average bronze", fr: "Moyenne bronze" }, c: C.bronze },
-                { v: avg(resin), k: { en: "Average resin", fr: "Moyenne résine" }, c: C.resin },
-                { v: 12500, k: { en: "Median of the nine", fr: "Médiane des neuf" }, c: C.ink },
-              ].map((x) => (
-                <div key={x.k.en} className="p-6" style={{ background: N }}>
-                  <p className="flex items-center gap-2 text-[12px] text-ivory/55">
-                    <span className="h-2 w-2 rounded-full" style={{ background: x.c }} /> {l(x.k)}
-                  </p>
-                  <p className="display mt-2 text-[2.6rem] leading-none text-ivory">
-                    <CountUp to={x.v} format={eur} />
-                  </p>
+            ))}
+          </ol>
+          <div className="lg:sticky lg:top-24 lg:col-span-5 lg:col-start-8 lg:self-start">
+            <AnimatePresence mode="wait">
+              <motion.div key={active} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.5, ease }} className="p-8 text-ivory md:p-10" style={{ background: N }}>
+                <div className="h-36 text-ivory">
+                  <P.Diagram />
                 </div>
-              ))}
-              <div className="p-6" style={{ background: N }}>
-                <p className="text-[12px] text-ivory/55">{l({ en: "Shop entries vs archive entries", fr: "Fiches boutique face aux archives" })}</p>
-                <div className="mt-4 flex items-center gap-4">
-                  <svg viewBox="0 0 36 36" className="h-16 w-16 -rotate-90" aria-hidden>
-                    <circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(244,241,234,0.12)" strokeWidth="3" />
-                    <motion.circle cx="18" cy="18" r="15.9" fill="none" stroke={C.bronze} strokeWidth="3" strokeLinecap="round" strokeDasharray="100 100" initial={{ strokeDashoffset: 100 }} whileInView={{ strokeDashoffset: 100 - 4.9 }} viewport={{ once: true }} transition={{ duration: 1.6, ease }} />
-                  </svg>
-                  <p className="display text-[2.6rem] leading-none text-ivory">
-                    <CountUp to={4.9} format={(n) => (lang === "fr" ? `${n.toFixed(1).replace(".", ",")} %` : `${n.toFixed(1)}%`)} />
-                  </p>
-                </div>
-                <p className="mt-2 text-[12px] text-ivory/45">9 / ~185</p>
-              </div>
-            </div>
+                <p className="mt-8 text-[12px] tracking-[0.18em] text-ivory/45 uppercase">{l({ en: "The founder’s idea", fr: "L’idée du fondateur" })} · ≈ {P.at}</p>
+                <p className="display-italic mt-3 text-[1.7rem] leading-snug">{l(P.idea)}</p>
+                <p className="mt-6 border-t border-ivory/15 pt-5 text-[12px] tracking-[0.18em] text-ivory/45 uppercase">{l({ en: "For the artist", fr: "Pour l’artiste" })}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-ivory/85">{l(P.forArtist)}</p>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>
 
-      {/* Founder's track record */}
+      {/* Model switch */}
+      <section className="py-28 text-ivory md:py-40" style={{ background: N }}>
+        <div className="wrap grid items-center gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <Eyebrow n="02" light>{l({ en: "From dependence to a direct channel", fr: "De la dépendance à un canal direct" })}</Eyebrow>
+            <h2 className="display mt-6 text-[clamp(2.6rem,5.4vw,4.8rem)] leading-[0.92]">
+              {l({ en: "Not one show,", fr: "Pas une exposition," })} <span className="display-italic" style={{ color: GOLD }}>{l({ en: "then silence.", fr: "puis le silence." })}</span>
+            </h2>
+            <p className="mt-8 max-w-lg text-[16px] leading-relaxed text-ivory/75">
+              {l({
+                en: "In the interview, the founder describes artists who depend on galleries and do not know what comes after an exhibition. Art&Co’s answer is a home that belongs to the artist: their whole work, their own collectors, their own rhythm of releases.",
+                fr: "Dans l’entretien, le fondateur décrit des artistes qui dépendent des galeries et ne savent pas ce qui suit une exposition. La réponse d’Art&Co est une maison qui appartient à l’artiste : toute son œuvre, ses propres collectionneurs, son propre rythme de sorties.",
+              })}
+            </p>
+            <p className="mt-6 max-w-lg border-l-2 pl-4 text-[15px] leading-relaxed text-ivory/80" style={{ borderColor: GOLD }}>
+              {l({
+                en: "He also says he does not personally seek to profit from the Forchino project.",
+                fr: "Il précise aussi qu’il ne cherche pas personnellement à tirer profit du projet Forchino.",
+              })}
+            </p>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <ModelSwitch />
+          </div>
+        </div>
+      </section>
+
+      {/* Founder */}
       <section className="wrap py-28 md:py-40">
         <div className="grid items-center gap-14 md:grid-cols-12">
           <Reveal className="md:col-span-5">
             <div className="relative overflow-hidden bg-line" style={{ aspectRatio: "4/5" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={a.founder.photo} alt={`${a.founder.name}, founder of The Honourable Merchants Group`} className="absolute inset-0 h-full w-full object-cover grayscale" loading="lazy" />
+              <img src={a.founder.photo} alt={`${a.founder.name}, founder`} className="absolute inset-0 h-full w-full object-cover grayscale" loading="lazy" />
               <span className="absolute bottom-2 left-2 bg-paper/80 px-1.5 py-0.5 text-[10px] text-muted">© THMG · thehonourablemerchantsgroup.com</span>
             </div>
           </Reveal>
           <div className="md:col-span-6 md:col-start-7">
             <Eyebrow n="03">{l({ en: "The founder", fr: "Le fondateur" })}</Eyebrow>
             <h2 className="display mt-6 text-[clamp(2.8rem,6vw,5.2rem)] leading-[0.9]">{a.founder.name}</h2>
-            <p className="mt-4 text-[14px] text-muted">{l({ en: "Founder and CEO, The Honourable Merchants Group · former CEO of Audemars Piguet", fr: "Fondateur et PDG, The Honourable Merchants Group · ancien PDG d’Audemars Piguet" })}</p>
-
-            <figure className="mt-12 border-t border-line pt-6">
-              <figcaption className="text-[12px] text-muted">{l({ en: "Audemars Piguet turnover under his leadership, as reported by THMG (CHF)", fr: "Chiffre d’affaires d’Audemars Piguet sous sa direction, selon THMG (CHF)" })}</figcaption>
-              <div className="mt-6 flex items-end gap-8" style={{ height: 220 }}>
-                {[
-                  { k: l({ en: "On becoming CEO", fr: "À sa nomination" }), v: 500, label: "500 M" },
-                  { k: l({ en: "On leaving", fr: "À son départ" }), v: 2000, label: lang === "fr" ? "> 2 Md" : "> 2 bn" },
-                ].map((b, i) => (
-                  <div key={b.k} className="flex flex-1 flex-col items-center justify-end" style={{ height: "100%" }}>
-                    <p className="display mb-2 text-[1.8rem] tabular-nums">{b.label}</p>
-                    <motion.div
-                      className="w-full rounded-t-[4px]"
-                      style={{ background: i ? "#927656" : "#C9C2B4" }}
-                      initial={{ height: 0 }}
-                      whileInView={{ height: `${(b.v / 2000) * 150}px` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1.4, delay: i * 0.2, ease }}
-                    />
-                    <p className="mt-3 text-[12px] text-muted">{b.k}</p>
-                  </div>
-                ))}
-                <div className="flex h-full flex-col justify-center">
-                  <p className="display-italic text-[4rem] leading-none" style={{ color: "#927656" }}>×4</p>
-                  <p className="text-[12px] text-muted">{l({ en: "with a shift to direct distribution and the AP Houses", fr: "avec un virage vers la distribution directe et les AP Houses" })}</p>
-                </div>
-              </div>
-            </figure>
-
-            <ul className="mt-10">
-              {a.founder.facts.map((f) => (
-                <li key={f.en} className="border-t border-line py-4 text-[15px] leading-relaxed">{l(f)}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Vision */}
-      <section className="relative overflow-hidden py-28 text-ivory md:py-40" style={{ background: N }}>
-        <div className="wrap grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-6">
-            <Eyebrow n="04" light>Vision</Eyebrow>
-            <h2 className="display mt-6 text-[clamp(2.8rem,6vw,5.4rem)] leading-[0.9]">
-              {l({ en: "Grow an artist like a maison,", fr: "Faire grandir un artiste comme une maison," })} <span className="display-italic" style={{ color: C.bronze }}>{l({ en: "never like a brand.", fr: "jamais comme une marque." })}</span>
-            </h2>
-          </div>
-          <div className="space-y-6 text-[16px] leading-relaxed text-ivory/75 md:col-span-5 md:col-start-8 md:pt-16">
-            <p>
+            <p className="mt-4 text-[14px] text-muted">{l({ en: "Founder of THMG, Art&Co’s parent group · former CEO of Audemars Piguet", fr: "Fondateur de THMG, maison mère d’Art&Co · ancien PDG d’Audemars Piguet" })}</p>
+            <p className="mt-10 text-[17px] leading-relaxed text-charcoal/80">
               {l({
-                en: "Three decades in haute horlogerie taught the founder a set of codes that apply to art: scarcity that is chosen, a relationship with each collector that outlives the transaction, and a heritage that is documented and handed on.",
-                fr: "Trois décennies de haute horlogerie ont appris au fondateur des codes qui valent pour l’art : une rareté choisie, une relation avec chaque collectionneur qui survit à la transaction, et un patrimoine documenté et transmis.",
+                en: "A collector himself, he brings to art the codes of a maison: chosen rarity, a lasting bond with each client, and a heritage that is documented and handed on.",
+                fr: "Collectionneur lui-même, il apporte à l’art les codes d’une maison : une rareté choisie, un lien durable avec chaque client, et un patrimoine documenté et transmis.",
               })}
             </p>
-            <p>{l({ en: "THMG states its rule plainly: profit must align with purpose.", fr: "THMG énonce sa règle simplement : le profit doit s’aligner sur le sens." })}</p>
-          </div>
-        </div>
-        <div className="wrap mt-20">
-          <p className="text-[12px] text-ivory/50">
-            {l({ en: "Six ideas from the founder’s interview, Art & Marché, B SMART, 3 November 2026 (paraphrased)", fr: "Six idées de l’entretien du fondateur, Art & Marché, B SMART, 3 novembre 2026 (propos résumés)" })}{" "}
-            <a href={a.interview.url} target="_blank" rel="noreferrer" className="link text-ivory/80">↗</a>
-          </p>
-          <ol className="mt-6 grid gap-px bg-ivory/10 sm:grid-cols-2 lg:grid-cols-3">
-            {a.interview.themes.map((t, i) => (
-              <Reveal key={t.en} delay={i * 0.06}>
-                <li className="h-full p-8" style={{ background: N }}>
-                  <span className="display-italic text-[2.4rem] leading-none" style={{ color: C.bronze }}>{i + 1}</span>
-                  <p className="display mt-5 text-[1.55rem] leading-snug text-ivory/90">{l(t)}</p>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Platform in numbers + trademarks */}
-      <section className="wrap grid gap-20 py-28 md:py-40 lg:grid-cols-2">
-        <div>
-          <Eyebrow n="05">{l({ en: "What the trademark covers", fr: "Ce que couvre la marque" })}</Eyebrow>
-          <h3 className="display mt-6 text-[clamp(2.2rem,4vw,3.4rem)] leading-[0.95]">{l({ en: "From the sculpture to the catalogue.", fr: "De la sculpture au catalogue." })}</h3>
-          <ul className="mt-10 grid grid-cols-2 gap-px bg-line sm:grid-cols-3">
-            {trademarkClasses.map((c) => (
-              <li key={c.n} className={`p-5 ${c.key ? "text-ivory" : "bg-ivory"}`} style={c.key ? { background: N } : undefined}>
-                <p className="display text-[2.4rem] leading-none">{c.n}</p>
-                <p className={`mt-3 text-[12px] leading-snug ${c.key ? "text-ivory/75" : "text-muted"}`}>{l(c.label)}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="caption mt-4">
-            {l({ en: "International registration “Guillermo Forchino”, published in the UK IPO journal 2026/049. Class 35 covers online sales.", fr: "Enregistrement international « Guillermo Forchino », publié au journal de l’IPO britannique 2026/049. La classe 35 couvre la vente en ligne." })}
-          </p>
-        </div>
-        <div className="p-8 text-ivory md:p-12" style={{ background: N }}>
-          <p className="flex items-center justify-between text-[12px] tracking-[0.18em] text-ivory/50 uppercase">
-            <span>{l({ en: "A first release, simulated", fr: "Une première sortie, simulée" })}</span>
-            <span className="rounded-full border border-ivory/25 px-2 py-0.5 text-[10px] tracking-normal normal-case">{l({ en: "Demo data", fr: "Données démo" })}</span>
-          </p>
-          <h3 className="display mt-6 text-[clamp(2rem,3.4vw,2.8rem)] leading-[0.95]">The Golfer · Studio Edition No. 01</h3>
-          <div className="mt-10">
-            <DemoFunnel />
-          </div>
-          <Link href="/studio" className="link mt-8 inline-flex items-center gap-1 text-[14px] text-ivory">
-            {l({ en: "Open the Studio console", fr: "Ouvrir la console Studio" })} <ArrowUpRight size={14} strokeWidth={1.25} />
-          </Link>
-        </div>
-      </section>
-
-      {/* Company, people, timeline */}
-      <section className="bg-paper py-28 md:py-36">
-        <div className="wrap grid gap-16 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <Eyebrow n="06">Art &amp; Co SA</Eyebrow>
-            <dl className="mt-8 text-[14px]">
-              {a.company.rows.map(([k, v]) => (
-                <div key={k.en} className="grid grid-cols-[9rem_1fr] gap-4 border-t border-line py-3">
-                  <dt className="text-muted">{l(k)}</dt>
-                  <dd>{l(v)}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-4 text-[14px] leading-relaxed text-charcoal/75">{l(a.company.purpose)}</p>
-            <a href={a.company.source} target="_blank" rel="noreferrer" className="caption link mt-3 inline-block">
-              {l({ en: "Swiss commercial register, via Moneyhouse", fr: "Registre du commerce suisse, via Moneyhouse" })} ↗
+            <a href={a.interview.url} target="_blank" rel="noreferrer" className="group mt-10 flex items-center gap-5 border border-line p-5 transition-colors hover:border-charcoal">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-ivory transition-transform group-hover:scale-105" style={{ background: N }}>
+                <Play size={18} strokeWidth={1.5} />
+              </span>
+              <span>
+                <span className="display block text-[1.5rem] leading-tight">Art &amp; Marché · B SMART</span>
+                <span className="text-[13px] text-muted">{l({ en: "3 November 2026 · watch the interview", fr: "3 novembre 2026 · voir l’entretien" })} ↗</span>
+              </span>
             </a>
-            <p className="mt-14 text-[12px] tracking-[0.18em] text-muted uppercase">{l({ en: "People", fr: "Équipe" })}</p>
-            <ul className="mt-4">
-              {a.people.map((p) => (
-                <li key={p.name} className="border-t border-line py-4">
-                  <p className="display text-[1.7rem]">{p.name}</p>
-                  <p className="text-[13px] text-muted">{l(p.role)}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-14 grid grid-cols-2 gap-px bg-line">
-              {a.group.constellation.map((c) => (
-                <div key={c.name} className={`p-5 ${c.name === "Art&Co" ? "text-ivory" : "bg-paper"}`} style={c.name === "Art&Co" ? { background: N } : undefined}>
-                  <p className="display text-[1.7rem]">{c.name}</p>
-                  <p className={`text-[12px] ${c.name === "Art&Co" ? "text-ivory/60" : "text-muted"}`}>{l(c.sector)}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="md:col-span-6 md:col-start-7">
-            <Eyebrow n="07">{l({ en: "Milestones", fr: "Jalons" })}</Eyebrow>
-            <ol className="relative mt-8 border-l border-line">
-              {a.timeline.map((t, i) => (
-                <Reveal key={t.what.en} delay={i * 0.06}>
-                  <li className="relative pb-12 pl-8">
-                    <span className="absolute -left-[5px] top-2 h-[9px] w-[9px] rounded-full" style={{ background: "#927656" }} />
-                    <p className="text-[12px] tracking-[0.12em] text-muted uppercase tabular-nums">{l(t.when)}</p>
-                    <p className="display mt-2 text-[1.6rem] leading-snug">{l(t.what)}</p>
-                  </li>
-                </Reveal>
-              ))}
-            </ol>
           </div>
         </div>
       </section>
 
       {/* Artists */}
-      <section className="wrap py-28 md:py-40">
-        <Eyebrow n="08">{l({ en: "Artists on the platform", fr: "Les artistes de la plateforme" })}</Eyebrow>
-        <h2 className="display mt-6 text-[clamp(2.8rem,6vw,5.2rem)] leading-[0.9]">
-          Powered by Art<span className="display-italic" style={{ color: "#927656" }}>&amp;</span>Co
-        </h2>
-        <ul className="mt-16 grid gap-8 md:grid-cols-12">
-          {a.artists.map((x) => (
-            <li key={x.name} className="md:col-span-7">
-              <Link href={x.href} className="group block" data-cursor="view">
-                <div className="relative overflow-hidden bg-line" style={{ aspectRatio: "16/11" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={x.photo} alt={x.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.8s] ease-[var(--ease-gallery)] group-hover:scale-[1.04]" loading="lazy" />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-ivory md:p-8">
-                    <p className="display text-[clamp(2.2rem,4vw,3.4rem)] leading-none">{x.name}</p>
-                    <p className="mt-2 text-[13px] text-ivory/75">{l(x.discipline)}</p>
+      <section className="bg-paper py-28 md:py-40">
+        <div className="wrap">
+          <Eyebrow n="04">{l({ en: "Artists on the platform", fr: "Les artistes de la plateforme" })}</Eyebrow>
+          <h2 className="display mt-6 text-[clamp(2.8rem,6vw,5.2rem)] leading-[0.9]">
+            Powered by Art<span className="display-italic" style={{ color: "#927656" }}>&amp;</span>Co
+          </h2>
+          <ul className="mt-16 grid gap-8 md:grid-cols-12">
+            {a.artists.map((x) => (
+              <li key={x.name} className="md:col-span-7">
+                <Link href={x.href} className="group block" data-cursor="view">
+                  <div className="relative overflow-hidden bg-line" style={{ aspectRatio: "16/11" }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={x.photo} alt={x.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.8s] ease-[var(--ease-gallery)] group-hover:scale-[1.04]" loading="lazy" />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-ivory md:p-8">
+                      <p className="display text-[clamp(2.2rem,4vw,3.4rem)] leading-none">{x.name}</p>
+                      <p className="mt-2 text-[13px] text-ivory/75">{l(x.discipline)}</p>
+                    </div>
                   </div>
-                </div>
-                <p className="caption mt-3 max-w-xl">{l(x.status)}</p>
-              </Link>
+                  <p className="caption mt-3 max-w-xl">{l(x.status)}</p>
+                </Link>
+              </li>
+            ))}
+            <li className="flex flex-col justify-end border border-dashed border-line p-8 md:col-span-5" style={{ minHeight: 320 }}>
+              <p className="display-italic text-[2.4rem] text-muted">{l({ en: "Next artist", fr: "Prochain artiste" })}</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted">
+                {l({ en: "Not public yet. Art&Co’s first online launch concerns an internationally renowned artist whose name remains confidential.", fr: "Pas encore public. Le premier lancement en ligne d’Art&Co concerne un artiste de renommée internationale dont le nom reste confidentiel." })}
+              </p>
             </li>
-          ))}
-          <li className="flex flex-col justify-end border border-dashed border-line p-8 md:col-span-5" style={{ minHeight: 320 }}>
-            <p className="display-italic text-[2.4rem] text-muted">{l({ en: "Next artist", fr: "Prochain artiste" })}</p>
-            <p className="mt-3 text-[14px] leading-relaxed text-muted">
-              {l({ en: "Not public yet. Art&Co’s first online launch concerns an internationally renowned artist whose name remains confidential.", fr: "Pas encore public. Le premier lancement en ligne d’Art&Co concerne un artiste de renommée internationale dont le nom reste confidentiel." })}
-            </p>
-          </li>
-        </ul>
+          </ul>
+        </div>
       </section>
 
       <footer className="text-ivory/60" style={{ background: N }}>
         <div className="wrap py-20">
           <p className="display text-[clamp(3.4rem,10vw,9rem)] leading-none text-ivory">
-            Art<span className="display-italic" style={{ color: C.bronze }}>&amp;</span>Co
+            Art<span className="display-italic" style={{ color: GOLD }}>&amp;</span>Co
           </p>
           <div className="mt-10 flex flex-col gap-6 border-t border-ivory/10 pt-6 text-[13px] md:flex-row md:items-center md:justify-between">
-            <a href={a.group.url} target="_blank" rel="noreferrer" className="link-reveal inline-flex items-center gap-1 text-ivory/80">
-              thehonourablemerchantsgroup.com <ArrowUpRight size={14} strokeWidth={1.25} />
+            <a href={a.interview.url} target="_blank" rel="noreferrer" className="link-reveal inline-flex items-center gap-1 text-ivory/80">
+              {l({ en: "Source: Art & Marché, B SMART, 3 November 2026", fr: "Source : Art & Marché, B SMART, 3 novembre 2026" })} <ArrowUpRight size={14} strokeWidth={1.25} />
             </a>
             <p className="max-w-2xl md:text-right">
               {l({
-                en: "Independent concept page by Sylvain De Muynck. Facts come from thehonourablemerchantsgroup.com, the Swiss commercial register, trademark journals and public interviews. Not an official Art&Co or THMG page, and no partnership is implied.",
-                fr: "Page conceptuelle indépendante de Sylvain De Muynck. Les faits proviennent de thehonourablemerchantsgroup.com, du registre du commerce suisse, des journaux de marques et d’entretiens publics. Ce n’est pas une page officielle d’Art&Co ou de THMG, et aucun partenariat n’est sous-entendu.",
+                en: "Independent concept page by Sylvain De Muynck. Ideas are paraphrased from a public interview. Not an official Art&Co page, and no partnership is implied.",
+                fr: "Page conceptuelle indépendante de Sylvain De Muynck. Les idées sont résumées d’un entretien public. Ce n’est pas une page officielle d’Art&Co, et aucun partenariat n’est sous-entendu.",
               })}
             </p>
           </div>
