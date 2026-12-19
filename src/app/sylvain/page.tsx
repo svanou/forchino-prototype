@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Candidature vidéo de Sylvain De Muynck pour Art&Co, avec les prototypes Forchino et Art&Co.",
 };
 
-const LINKEDIN = "https://www.linkedin.com/in/REPLACE_ME/";
+const LINKEDIN = "https://www.linkedin.com/in/demuynck/";
 const JOB = "https://www.linkedin.com/jobs/view/4502419937/";
 const VIDEO_ID = "RPOrJsNDKMU";
 
