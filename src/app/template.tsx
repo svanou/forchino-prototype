@@ -9,7 +9,8 @@ import { useMedia } from "@/lib/hooks/useMedia";
  */
 export default function Template({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
-  const navy = usePathname().startsWith("/art-and-co");
+  const path = usePathname();
+  const navy = path.startsWith("/art-and-co") || path.startsWith("/sylvain");
   const phone = useMedia("(max-width: 767px)");
   const ease = [0.76, 0, 0.24, 1] as const;
   return (

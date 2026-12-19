@@ -9,7 +9,7 @@ import { DEMO_RATES_DATE } from "@/lib/currency";
 export function Footer() {
   const { t, lang } = useT();
   const pathname = usePathname();
-  if (pathname.startsWith("/studio") || pathname.startsWith("/concept") || pathname.startsWith("/art-and-co")) return null;
+  if (pathname.startsWith("/studio") || pathname.startsWith("/concept") || pathname.startsWith("/art-and-co") || pathname.startsWith("/sylvain")) return null;
   const cols = [
     { title: lang === "fr" ? "Découvrir" : "Discover", links: [["/artist", t("nav.artist")], ["/works", t("nav.works")], ["/stories", t("nav.stories")], ["/exhibitions", t("nav.exhibitions")]] },
     { title: lang === "fr" ? "Collectionner" : "Collect", links: [["/collect", t("nav.collect")], ["/releases", t("nav.releases")], ["/account", t("nav.account")], ["/cart", t("nav.bag")]] },

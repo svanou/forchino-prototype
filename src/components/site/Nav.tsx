@@ -62,7 +62,7 @@ export function Nav() {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
-  if (pathname.startsWith("/studio") || pathname.startsWith("/concept") || pathname.startsWith("/art-and-co")) return null;
+  if (pathname.startsWith("/studio") || pathname.startsWith("/concept") || pathname.startsWith("/art-and-co") || pathname.startsWith("/sylvain")) return null;
 
   const links = [
     { href: "/artist", label: t("nav.artist") },

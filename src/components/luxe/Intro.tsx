@@ -10,7 +10,7 @@ export function Intro() {
   const [show, setShow] = useState(false);
   const [lite, setLite] = useState(false);
   useEffect(() => {
-    if (pathname.startsWith("/studio") || pathname.startsWith("/concept")) return;
+    if (pathname.startsWith("/studio") || pathname.startsWith("/concept") || pathname.startsWith("/sylvain")) return;
     if (navigator.webdriver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (sessionStorage.getItem("gf-intro")) return;
     sessionStorage.setItem("gf-intro", "1");

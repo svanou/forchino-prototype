@@ -124,7 +124,7 @@ export function PresentationPanel() {
 
   return (
     <>
-      {!hidden && (
+      {!hidden && !pathname.startsWith("/sylvain") && (
         <div className={`fixed left-4 z-[65] flex items-center gap-2 print:hidden ${pathname.startsWith("/releases/") ? "bottom-20 md:bottom-4" : "bottom-4"}`}>
           <button
             onClick={() => setOpen((o) => !o)}
